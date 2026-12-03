@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nested Iframe Popup Stress Test</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Inter, Arial, sans-serif; color: #172033;
+    background: radial-gradient(circle at top left, #e7f0ff, #f5f7fb 55%, #e9edf5);
+    min-height: 100vh;
+  }
+  .page { max-width: 1050px; margin: 0 auto; padding: 54px 24px; }
+  .hero {
+    background: white; border: 1px solid #e1e7f0; border-radius: 20px;
+    padding: 34px; box-shadow: 0 18px 55px rgba(25,45,80,.09);
+  }
+  .eyebrow { color: #4769bd; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 42px); }
+  p { color: #5e6b80; line-height: 1.6; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  button {
+    border:0; border-radius:10px; padding:12px 17px; font-weight:700;
+    cursor:pointer; background:#315bd6; color:white;
+  }
+  button.secondary { background:#edf1f8; color:#25334d; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:20px; }
+  .info { background:#f7f9fd; border:1px solid #e7ecf4; padding:16px; border-radius:12px; }
+  .info strong { display:block; font-size:22px; margin-bottom:4px; }
+  #stackStatus { font-weight:700; color:#315bd6; }
+  #overlayRoot { position:fixed; inset:0; pointer-events:none; z-index:1000; }
+  .popup {
+    position:absolute; width:min(560px, calc(100vw - 32px)); height:min(390px, calc(100vh - 32px));
+    background:#fff; border:1px solid #cbd5e4; border-radius:15px; overflow:hidden;
+    box-shadow:0 24px 75px rgba(10,20,40,.28); pointer-events:auto;
+    display:flex; flex-direction:column;
+  }
+  .popup-header {
+    height:52px; flex:0 0 52px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 14px; background:#18243b; color:#fff; font-size:13px; font-weight:800;
+  }
+  .popup-header small { color:#c4d0e4; font-weight:500; margin-left:8px; }
+  .popup-close { background:#34435e; padding:6px 10px; border-radius:7px; }
+  .popup iframe { width:100%; height:100%; border:0; background:white; }
+  .hint { font-size:13px; color:#7b8798; margin-top:18px; }
+  @media (max-width:600px) {
+    .page { padding:20px 12px; } .hero { padding:22px; }
+    .popup { height:min(360px, calc(100vh - 24px)); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="eyebrow">ContextQA · Automation stress scenario</div>
+    <h1>Nested Iframe Popup Playground</h1>
+    <p>
+      Open a popup, then use the button inside its iframe to open another popup on top.
+      Every popup hosts its own iframe document. Keep stacking layers to test iframe
+      switching, locator scoping, focus handling, overlays, and close behaviour.
+    </p>
+    <div class="actions">
+      <button id="startBtn">Open Popup 1</button>
+      <button class="secondary" id="resetBtn">Close all / Reset</button>
+    </div>
+    <div class="info-grid">
+      <div class="info"><strong id="count">0</strong><span>Open popup layers</span></div>
+      <div class="info"><strong>1 iframe</strong><span>Inside every popup</span></div>
+      <div class="info"><strong>Unlimited*</strong><span>Stack depth (browser limits apply)</span></div>
+    </div>
+    <p class="hint">Current stack: <span id="stackStatus">No popups open</span></p>
+    <p class="hint">*For practical automation runs, try 5–10 layers first. Each layer is a separate iframe document.</p>
+  </section>
+</main>
+<div id="overlayRoot"></div>
+<script>
+(() => {
+  const root = document.getElementById('overlayRoot');
+  const countEl = document.getElementById('count');
+  const statusEl = document.getElementById('stackStatus');
+  const stack = [];
+  let nextId = 1;
+
+  function iframeDocument(level, id) {
+    const safeLevel = Number(level);
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;color:#1d293b;background:linear-gradient(145deg,#fff,#f3f6fc)}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e7edff;color:#315bd6;font-size:11px;font-weight:800}
+h2{font-size:22px;margin:13px 0 8px}p{font-size:13px;line-height:1.5;color:#64748b}
+.field{margin:13px 0}label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid #ccd5e3;border-radius:8px;background:white}
+button{border:0;border-radius:8px;padding:11px 13px;font-weight:700;cursor:pointer;background:#315bd6;color:white}
+button.alt{background:#e9eef7;color:#25334d}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.meta{margin-top:15px;padding:10px;background:#f0f4fa;border-radius:8px;font-size:11px;color:#56657b}
+</style></head><body>
+<span class="pill">IFRAME CONTENT · LEVEL ${safeLevel}</span>
+<h2>Popup ${safeLevel}</h2>
+<p>This popup is a separate iframe. Open the next layer to place another iframe popup above this one.</p>
+<div class="field"><label>Test field ${safeLevel}</label><input id="field${safeLevel}" placeholder="Enter value for popup ${safeLevel}" /></div>
+<div class="field"><label>Choose an option</label><select><option>Option A</option><option>Option B</option><option>Option C</option></select></div>
+<div class="row">
+  <button id="next">Open Popup ${safeLevel + 1} on top</button>
+  <button class="alt" id="close">Close this popup</button>
+</div>
+<div class="meta">Frame ID: iframe-${id} · Layer: ${safeLevel} · Each popup contains its own iframe.</div>
+<script>
+document.getElementById('next').addEventListener('click',()=>parent.postMessage({type:'OPEN_NESTED_POPUP',sourceId:${id},level:${safeLevel+1}},'*'));
+document.getElementById('close').addEventListener('click',()=>parent.postMessage({type:'CLOSE_POPUP',sourceId:${id}},'*'));
+<\/script>
+</body></html>`;
+  }
+
+  function updateStatus() {
+    countEl.textContent = stack.length;
+    statusEl.textContent = stack.length ? stack.map((x, i) => `P${i + 1}`).join(' → ') : 'No popups open';
+    document.getElementById('startBtn').disabled = stack.length > 0;
+  }
+
+  function openPopup(level) {
+    const id = nextId++;
+    const popup = document.createElement('section');
+    popup.className = 'popup';
+    popup.dataset.id = id;
+    const depth = stack.length;
+    const offset = Math.min(depth * 22, 110);
+    popup.style.left = `calc(50% + ${offset}px)`;
+    popup.style.top = `calc(50% + ${offset * .55}px)`;
+    popup.style.transform = 'translate(-50%, -50%)';
+    popup.style.zIndex = String(1001 + depth);
+    popup.innerHTML = `<div class="popup-header"><span>POPUP ${level}<small> · Layer ${depth + 1}</small></span><button class="popup-close" type="button">✕</button></div>`;
+    const frame = document.createElement('iframe');
+    frame.title = `Popup ${level} iframe`;
+    frame.id = `iframe-${id}`;
+    frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+    frame.srcdoc = iframeDocument(level, id);
+    popup.appendChild(frame);
+    popup.querySelector('.popup-close').addEventListener('click', () => closePopup(id));
+    root.appendChild(popup);
+    stack.push({id, element: popup, level});
+    updateStatus();
+  }
+
+  function closePopup(id) {
+    const index = stack.findIndex(item => item.id === id);
+    if (index === -1) return;
+    // Closing a parent also removes every popup stacked above it.
+    stack.splice(index).forEach(item => item.element.remove());
+    updateStatus();
+  }
+
+  window.addEventListener('message', event => {
+    if (event.source === window) return;
+    const data = event.data || {};
+    if (data.type === 'OPEN_NESTED_POPUP') {
+      const sourceIndex = stack.findIndex(item => item.id === data.sourceId);
+      if (sourceIndex !== -1 && sourceIndex === stack.length - 1) openPopup(data.level);
+    }
+    if (data.type === 'CLOSE_POPUP') closePopup(data.sourceId);
+  });
+
+  document.getElementById('startBtn').addEventListener('click', () => openPopup(1));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    stack.splice(0).forEach(item => item.element.remove());
+    updateStatus();
+  });
+  updateStatus();
+})();
+</script>
+</body>
+</html>

@@ -4,1176 +4,863 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nested Iframe Popup Stress Test - V12</title>
+<title>ContextQA Advanced Automation Playground</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Inter, Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  background: #f2f5fb;
   color: #172033;
-  background: radial-gradient(circle at top left, #e7f0ff, #f5f7fb 55%, #e9edf5);
-  min-height: 100vh;
 }
 
-button, input, select { font: inherit; }
+header {
+  background: #17243b;
+  color: white;
+  padding: 25px;
+}
+
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #bdc9dc; }
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e0e6ef;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 5px 20px #1d35570d;
+}
+
+.card h2 {
+  font-size: 17px;
+  margin-top: 0;
+}
 
 button {
   border: 0;
-  border-radius: 9px;
-  padding: 11px 15px;
-  font-weight: 700;
-  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 7px;
   background: #315bd6;
   color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 2px;
 }
 
-button:disabled { opacity: .45; cursor: not-allowed; }
-
-button.secondary { background: #edf1f8; color: #25334d; }
-button.danger { background: #d94343; color: white; }
-button.success { background: #16845c; color: white; }
-
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 35px 22px;
+button.secondary {
+  background: #e9eef7;
+  color: #25334d;
 }
 
-.hero, .panel {
-  background: white;
-  border: 1px solid #e1e7f0;
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 20px;
-  box-shadow: 0 12px 35px rgba(25,45,80,.07);
-}
+button.danger { background: #d94343; }
 
-.eyebrow {
-  color: #4769bd;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-h1 { margin: 10px 0; font-size: clamp(27px, 4vw, 38px); }
-h2 { font-size: 19px; margin-top: 0; }
-
-p { color: #66748a; line-height: 1.6; }
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.info {
-  background: #f7f9fd;
-  border: 1px solid #e7ecf4;
-  padding: 15px;
-  border-radius: 11px;
-}
-
-.info strong {
-  display: block;
-  font-size: 23px;
-  margin-bottom: 4px;
-}
-
-.info span { color: #68768a; font-size: 12px; }
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 13px;
-}
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd5e3;
+  border-radius: 7px;
+  margin: 7px 0 12px;
+  font: inherit;
 }
 
 label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #526078;
-}
-
-input, select {
-  padding: 10px;
-  border: 1px solid #ccd5e3;
-  border-radius: 8px;
-  background: white;
-  min-width: 125px;
-}
-
-.status {
-  padding: 11px;
-  background: #f1f5fc;
-  border-radius: 9px;
-  margin-top: 15px;
-  color: #315bd6;
-  font-weight: 700;
+  display: block;
   font-size: 13px;
+  font-weight: bold;
 }
 
-.log-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-#eventLog {
-  height: 220px;
-  overflow: auto;
-  background: #111c30;
-  color: #b9d2f7;
-  border-radius: 10px;
-  padding: 13px;
-  font: 12px/1.7 monospace;
-  white-space: pre-wrap;
+.result {
+  background: #f0f4fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  min-height: 38px;
   overflow-wrap: anywhere;
 }
 
-.log-entry.error { color: #ff8888; }
-.log-entry.success { color: #8ce2b5; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
 
-#overlayRoot {
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e8edf4;
+}
+
+th { background: #f4f6fa; }
+
+.table-wrap { overflow-x: auto; }
+
+.badge {
+  background: #e2f6ec;
+  color: #16845c;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.hidden { display: none !important; }
+
+#modal {
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  z-index: 1000;
-}
-
-.popup {
-  position: absolute;
-  width: min(560px, calc(100vw - 28px));
-  height: min(410px, calc(100vh - 28px));
-  background: white;
-  border: 1px solid #cbd5e4;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 24px 75px rgba(10,20,40,.28);
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.popup-header {
-  height: 52px;
-  flex: 0 0 52px;
+  background: #101b32a8;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  background: #18243b;
-  color: white;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
+  justify-content: center;
+  z-index: 100;
+  padding: 15px;
 }
 
-.popup-header:active { cursor: grabbing; }
-
-.popup-header small {
-  color: #c4d0e4;
-  font-weight: 500;
-  margin-left: 7px;
-}
-
-.popup-close {
-  background: #34435e;
-  padding: 6px 10px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.popup iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+.modal-content {
   background: white;
-  flex: 1;
+  padding: 25px;
+  border-radius: 14px;
+  width: min(430px,100%);
 }
 
-.hint {
-  font-size: 12px;
-  color: #7b8798;
-  margin-top: 14px;
-}
-
-@media(max-width:600px) {
-  .page { padding: 15px 10px; }
-  .hero, .panel { padding: 18px; }
-  .popup { height: min(370px, calc(100vh - 20px)); }
-}
-</style>
-</head>
-
-<body>
-
-<main class="page">
-
-  <section class="hero">
-    <div class="eyebrow">ContextQA · Automation stress scenario · V2</div>
-
-    <h1>Nested Iframe Popup Playground</h1>
-
-    <p>
-      Test nested iframe switching, duplicate locators, dynamic DOM changes,
-      popup stacking, focus management, auto-healing and close behavior.
-      Every popup contains an independent iframe document.
-    </p>
-
-    <div class="actions">
-      <button id="startBtn">Open Popup 1</button>
-      <button class="secondary" id="resetBtn">Close All / Reset</button>
-      <button class="success" id="stressBtn">Start Random Stress</button>
-      <button class="danger" id="stopStressBtn" disabled>Stop Stress</button>
-    </div>
-
-    <div class="info-grid">
-      <div class="info">
-        <strong id="count">0</strong>
-        <span>Open popup layers</span>
-      </div>
-      <div class="info">
-        <strong id="maxDepthDisplay">10</strong>
-        <span>Maximum depth</span>
-      </div>
-      <div class="info">
-        <strong id="eventCount">0</strong>
-        <span>Recorded events</span>
-      </div>
-      <div class="info">
-        <strong id="frameCount">0</strong>
-        <span>Active iframes</span>
-      </div>
-    </div>
-
-    <div class="status">
-      Current stack: <span id="stackStatus">No popups open</span>
-    </div>
-
-    <p class="hint">
-      Tip: Start with 5–10 layers. Every popup has a separate iframe.
-      Click a popup header to bring it to the front. Drag the header to move it.
-    </p>
-  </section>
-
-  <section class="panel">
-    <h2>Stress Test Configuration</h2>
-
-    <div class="controls">
-      <div class="control-group">
-        <label for="maxDepth">Maximum popup depth</label>
-        <input id="maxDepth" type="number" min="1" max="30" value="10">
-      </div>
-
-      <div class="control-group">
-        <label for="stressSpeed">Stress interval (ms)</label>
-        <input id="stressSpeed" type="number" min="200" max="10000" value="1200">
-      </div>
-
-      <div class="control-group">
-        <label for="stressMode">Stress behavior</label>
-        <select id="stressMode">
-          <option value="open">Open nested popups</option>
-          <option value="cycle">Open and close cycle</option>
-        </select>
-      </div>
-
-      <button id="applyConfigBtn" class="secondary">Apply Configuration</button>
-    </div>
-
-    <p class="hint">
-      Maximum supported configuration: 30 layers. Actual browser resource
-      limits may be reached earlier.
-    </p>
-  </section>
-
-  <section class="panel">
-    <h2>Interaction Recorder</h2>
-
-    <div class="log-toolbar">
-      <span class="hint">Live popup and iframe activity</span>
-      <div class="actions" style="margin:0">
-        <button class="secondary" id="clearLogBtn">Clear Log</button>
-        <button class="secondary" id="exportLogBtn">Export Log</button>
-      </div>
-    </div>
-
-    <div id="eventLog">
-      Waiting for automation interactions...
-    </div>
-  </section>
-
-</main>
-
-<div id="overlayRoot"></div>
-
-<script>
-(() => {
-  "use strict";
-
-  const root = document.getElementById("overlayRoot");
-  const countEl = document.getElementById("count");
-  const statusEl = document.getElementById("stackStatus");
-  const eventCountEl = document.getElementById("eventCount");
-  const frameCountEl = document.getElementById("frameCount");
-  const logEl = document.getElementById("eventLog");
-
-  const stack = [];
-  const eventHistory = [];
-
-  let nextId = 1;
-  let maxDepth = 10;
-  let stressInterval = 1200;
-  let stressTimer = null;
-  let stressRunning = false;
-  let stressMode = "open";
-  let zIndex = 1001;
-  let logInitialized = false;
-
-  // ---------------------------------------
-  // Interaction Recorder
-  // ---------------------------------------
-
-  function logEvent(type, details = {}, status = "info") {
-    const entry = {
-      timestamp: new Date().toISOString(),
-      type,
-      details
-    };
-
-    eventHistory.push(entry);
-
-    const line =
-      `[${new Date().toLocaleTimeString()}] ${type} | ` +
-      JSON.stringify(details);
-
-    const div = document.createElement("div");
-    div.className = "log-entry " + status;
-    div.textContent = line;
-
-    if (!logInitialized) {
-      logEl.textContent = "";
-      logInitialized = true;
-    }
-
-    logEl.appendChild(div);
-    logEl.scrollTop = logEl.scrollHeight;
-
-    eventCountEl.textContent = eventHistory.length;
-  }
-
-  // ---------------------------------------
-  // Iframe document generator
-  // ---------------------------------------
-
-  function iframeDocument(level, id) {
-
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  color: #1d293b;
-  background: linear-gradient(145deg,#fff,#f3f6fc);
-}
-
-.pill {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: #e7edff;
-  color: #315bd6;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-h2 { font-size: 22px; margin: 13px 0 8px; }
-
-p { font-size: 13px; line-height: 1.5; color: #64748b; }
-
-.field { margin: 13px 0; }
-
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-input, select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccd5e3;
-  border-radius: 8px;
-  background: white;
-}
-
-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-weight: 700;
-  cursor: pointer;
-  background: #315bd6;
+#toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #17243b;
   color: white;
+  padding: 14px 20px;
+  border-radius: 9px;
+  display: none;
+  z-index: 200;
 }
 
-button.alt { background: #e9eef7; color: #25334d; }
-button.green { background: #16845c; }
-
-.row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 15px;
-}
-
-.meta {
-  margin-top: 15px;
-  padding: 10px;
-  background: #f0f4fa;
+#logs {
+  height: 190px;
+  overflow: auto;
+  background: #111c30;
+  color: #a9d4ff;
+  padding: 14px;
   border-radius: 8px;
-  font-size: 11px;
-  color: #56657b;
+  font: 12px/1.8 monospace;
+  white-space: pre-wrap;
+}
+
+.accordion-content {
+  padding: 12px;
+  background: #f5f7fb;
+  border-radius: 8px;
+  margin-top: 8px;
 }
 
 #dynamicArea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dynamic-item {
+  background: #edf2ff;
+  border: 1px solid #d7e2ff;
   padding: 10px;
-  background: #f8f5ff;
-  border: 1px solid #e4dafa;
-  border-radius: 8px;
-  margin-top: 12px;
+  border-radius: 7px;
+}
+
+.tooltip {
+  position: relative;
+}
+
+.tooltip:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 0;
+  background: #17243b;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  white-space: nowrap;
   font-size: 12px;
 }
+
+#shadowHost {
+  border: 1px dashed #315bd6;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #77849a;
+  padding: 25px;
+  font-size: 12px;
+}
+
 </style>
 </head>
 
 <body>
 
-<span class="pill">IFRAME CONTENT · LEVEL ${level}</span>
+<header>
+  <h1>ContextQA Automation Playground</h1>
+  <p>Advanced UI testing · Dynamic DOM · Shadow DOM · Forms · Tables · Async operations</p>
+</header>
 
-<h2 id="popupHeading">Popup ${level}</h2>
+<main class="container">
 
-<p>
-  This is iframe ${id}. Each popup has an independent document
-  and its own DOM elements.
-</p>
+<div class="grid">
 
-<div class="field">
-  <label>Test field ${level}</label>
-  <input
-    id="field${level}"
-    placeholder="Enter value for popup ${level}"
-  />
-</div>
+<!-- Dynamic DOM -->
+<section class="card">
+  <h2>1. Dynamic DOM Generator</h2>
+  <p>Add, remove, and update elements dynamically.</p>
 
-<div class="field">
-  <label>Choose an option</label>
-  <select id="option${level}">
-    <option>Option A</option>
-    <option>Option B</option>
-    <option>Option C</option>
-  </select>
-</div>
+  <button id="addElement">Add Element</button>
+  <button class="secondary" id="removeElement">Remove Last</button>
+  <button class="secondary" id="changeElement">Change Last</button>
 
-<div class="row">
-  <button id="next">Open Popup ${level + 1} on top</button>
+  <div id="dynamicArea" class="result">
+    Dynamic elements will appear here.
+  </div>
+</section>
 
-  <button class="alt" id="close">
-    Close this popup
+<!-- Shadow DOM -->
+<section class="card">
+  <h2>2. Shadow DOM</h2>
+  <p>Interact with elements inside an encapsulated shadow root.</p>
+
+  <div id="shadowHost"></div>
+
+  <div class="result" id="shadowResult">
+    Waiting for Shadow DOM interaction.
+  </div>
+</section>
+
+<!-- Modal -->
+<section class="card">
+  <h2>3. Modal Dialog</h2>
+  <p>Test modal visibility, form interaction, and closing.</p>
+
+  <button id="openModal">Open Modal</button>
+
+  <div id="modalResult" class="result">
+    Modal is closed.
+  </div>
+</section>
+
+<!-- Form -->
+<section class="card">
+  <h2>4. Form Validation</h2>
+
+  <form id="testForm">
+    <label>Full Name</label>
+    <input id="fullName" placeholder="Enter full name" required>
+
+    <label>Email Address</label>
+    <input id="email" type="email" placeholder="Enter email" required>
+
+    <label>Department</label>
+    <select id="department" required>
+      <option value="">Select department</option>
+      <option>Engineering</option>
+      <option>QA</option>
+      <option>DevOps</option>
+      <option>Product</option>
+    </select>
+
+    <label>Comments</label>
+    <textarea id="comments" placeholder="Enter comments"></textarea>
+
+    <button type="submit">Submit Form</button>
+    <button type="reset" class="secondary">Reset</button>
+  </form>
+
+  <div id="formResult" class="result">
+    Form not submitted.
+  </div>
+</section>
+
+<!-- Searchable table -->
+<section class="card" style="grid-column:1/-1">
+  <h2>5. Searchable and Sortable Table</h2>
+
+  <input id="tableSearch" placeholder="Search by name, email, or department...">
+
+  <div class="table-wrap">
+    <table id="userTable">
+      <thead>
+        <tr>
+          <th><button class="secondary" data-sort="id">ID ↕</button></th>
+          <th><button class="secondary" data-sort="name">Name ↕</button></th>
+          <th><button class="secondary" data-sort="email">Email ↕</button></th>
+          <th><button class="secondary" data-sort="department">Department ↕</button></th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="result" id="tableResult">Showing all records.</div>
+</section>
+
+<!-- Async -->
+<section class="card">
+  <h2>6. Async Loading</h2>
+  <p>Test waits and asynchronous element availability.</p>
+
+  <button id="asyncButton">Load Data (3 seconds)</button>
+
+  <div id="asyncResult" class="result">
+    Data not loaded.
+  </div>
+</section>
+
+<!-- Accordion -->
+<section class="card">
+  <h2>7. Accordion</h2>
+
+  <button class="secondary accordionBtn" data-target="acc1">
+    Account Information +
   </button>
-</div>
 
-<div class="row">
-  <button class="green" id="dynamicBtn">
-    Update Dynamic Content
+  <div id="acc1" class="accordion-content hidden">
+    Account ID: CQA-1001<br>
+    Account Status: Active<br>
+    Role: Administrator
+  </div>
+
+  <button class="secondary accordionBtn" data-target="acc2">
+    System Information +
   </button>
 
-  <button class="alt" id="eventBtn">
-    Generate Test Event
+  <div id="acc2" class="accordion-content hidden">
+    Browser: Chrome<br>
+    Platform: Web<br>
+    Environment: QA
+  </div>
+
+  <button class="secondary accordionBtn" data-target="acc3">
+    Application Details +
   </button>
+
+  <div id="acc3" class="accordion-content hidden">
+    Application: ContextQA<br>
+    Version: 3.0<br>
+    Build: 2026
+  </div>
+</section>
+
+<!-- Tooltip -->
+<section class="card">
+  <h2>8. Tooltip Interactions</h2>
+
+  <p>Hover over buttons to trigger tooltips.</p>
+
+  <button class="tooltip" data-tooltip="This creates a new record">
+    Create
+  </button>
+
+  <button class="tooltip secondary" data-tooltip="This updates an existing record">
+    Update
+  </button>
+
+  <button class="tooltip danger" data-tooltip="This removes a record">
+    Delete
+  </button>
+</section>
+
+<!-- Checkbox -->
+<section class="card">
+  <h2>9. Checkbox and Radio Controls</h2>
+
+  <label><input type="checkbox" class="permission" value="Read" style="width:auto"> Read</label>
+  <label><input type="checkbox" class="permission" value="Write" style="width:auto"> Write</label>
+  <label><input type="checkbox" class="permission" value="Delete" style="width:auto"> Delete</label>
+
+  <hr>
+
+  <label><input type="radio" name="priority" value="Low" style="width:auto"> Low</label>
+  <label><input type="radio" name="priority" value="Medium" style="width:auto"> Medium</label>
+  <label><input type="radio" name="priority" value="High" style="width:auto"> High</label>
+
+  <button id="checkControls">Get Selected Values</button>
+
+  <div class="result" id="controlResult">No selection.</div>
+</section>
+
+<!-- Nested visibility -->
+<section class="card">
+  <h2>10. Nested Visibility</h2>
+
+  <button id="toggleParent">Toggle Parent Section</button>
+
+  <div id="parentSection" class="result">
+    Parent Section
+
+    <button id="toggleChild" class="secondary">
+      Toggle Child Section
+    </button>
+
+    <div id="childSection" class="accordion-content">
+      Child Section
+
+      <div id="grandChild" class="result">
+        Grandchild Element: CQA-3001
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Event logs -->
+<section class="card" style="grid-column:1/-1">
+  <h2>11. Automation Event Recorder</h2>
+
+  <button id="clearLogs">Clear Logs</button>
+  <button id="exportLogs" class="secondary">Export Logs</button>
+
+  <div id="logs">Waiting for interactions...</div>
+</section>
+
+</div>
+</main>
+
+<!-- Modal -->
+<div id="modal" class="hidden">
+  <div class="modal-content">
+    <h2>Test Modal</h2>
+
+    <p>Modal dialog for automation testing.</p>
+
+    <label>Modal Input</label>
+    <input id="modalInput" placeholder="Enter modal value">
+
+    <button id="saveModal">Save</button>
+    <button id="closeModal" class="secondary">Close</button>
+  </div>
 </div>
 
-<div id="dynamicArea">
-  Dynamic content version: 1
-</div>
+<div id="toast"></div>
 
-<div class="meta">
-  Frame ID: iframe-${id} · Layer: ${level}
-  · Unique popup ID: ${id}
-</div>
+<footer>
+  ContextQA Automation Playground · Version 3.0
+</footer>
 
 <script>
-const popupId = ${id};
-const level = ${level};
+(() => {
+"use strict";
 
-function send(type, details = {}) {
-  parent.postMessage({
-    type,
-    sourceId: popupId,
-    level,
+// Event recorder
+const logs = [];
+
+function log(action, details = {}) {
+  const entry = {
+    time: new Date().toISOString(),
+    action,
     details
-  }, "*");
+  };
+
+  logs.push(entry);
+
+  const area = document.getElementById("logs");
+
+  if (logs.length === 1) area.textContent = "";
+
+  const line = document.createElement("div");
+  line.textContent =
+    `[${new Date().toLocaleTimeString()}] ${action} ` +
+    JSON.stringify(details);
+
+  area.appendChild(line);
+  area.scrollTop = area.scrollHeight;
 }
 
-document.getElementById("next").addEventListener("click", () => {
-  send("OPEN_NESTED_POPUP");
-});
+// Toast notification
+function toast(message) {
+  const el = document.getElementById("toast");
 
-document.getElementById("close").addEventListener("click", () => {
-  send("CLOSE_POPUP");
-});
+  el.textContent = message;
+  el.style.display = "block";
 
-document.getElementById("field${level}").addEventListener("input", event => {
-  send("INPUT_CHANGE", {
-    value: event.target.value
+  setTimeout(() => {
+    el.style.display = "none";
+  }, 2500);
+}
+
+// 1. Dynamic DOM
+let dynamicCounter = 0;
+
+document.getElementById("addElement").onclick = () => {
+  dynamicCounter++;
+
+  const item = document.createElement("div");
+  item.className = "dynamic-item";
+  item.dataset.id = dynamicCounter;
+  item.textContent = "Dynamic Item " + dynamicCounter;
+
+  document.getElementById("dynamicArea").appendChild(item);
+
+  log("DYNAMIC_ELEMENT_ADDED", {
+    id: dynamicCounter
   });
-});
+};
 
-document.getElementById("option${level}").addEventListener("change", event => {
-  send("DROPDOWN_CHANGE", {
-    value: event.target.value
-  });
-});
-
-let dynamicVersion = 1;
-
-document.getElementById("dynamicBtn").addEventListener("click", () => {
-  dynamicVersion++;
-
+document.getElementById("removeElement").onclick = () => {
   const area = document.getElementById("dynamicArea");
 
-  area.innerHTML = \`
-    Dynamic content version: \${dynamicVersion}
-    <br><br>
-    <span id="dynamicTarget">
-      Updated target for popup \${popupId}
-    </span>
-    <br><br>
-    <input id="dynamicInput" placeholder="Dynamic input \${dynamicVersion}">
-  \`;
+  if (area.lastElementChild) {
+    const id = area.lastElementChild.dataset.id;
+    area.lastElementChild.remove();
 
-  send("DYNAMIC_CONTENT_UPDATED", {
-    version: dynamicVersion
+    log("DYNAMIC_ELEMENT_REMOVED", { id });
+  }
+};
+
+document.getElementById("changeElement").onclick = () => {
+  const items = document.querySelectorAll(".dynamic-item");
+  const last = items[items.length - 1];
+
+  if (!last) return;
+
+  last.textContent = "UPDATED ITEM " + Date.now();
+  last.dataset.updated = "true";
+
+  log("DYNAMIC_ELEMENT_UPDATED", {
+    id: last.dataset.id
+  });
+};
+
+// 2. Shadow DOM
+const shadowHost = document.getElementById("shadowHost");
+const shadowRoot = shadowHost.attachShadow({ mode: "open" });
+
+shadowRoot.innerHTML = `
+<style>
+  .inside {
+    padding: 12px;
+    background: #eef2ff;
+    border-radius: 8px;
+  }
+  button {
+    background: #315bd6;
+    color: white;
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  input {
+    padding: 8px;
+    margin-top: 10px;
+    width: 90%;
+  }
+</style>
+
+<div class="inside">
+  <strong>Shadow DOM Component</strong>
+  <p id="shadowText">Original Shadow DOM content</p>
+  <input id="shadowInput" placeholder="Enter Shadow DOM value">
+  <br><br>
+  <button id="shadowButton">Update Shadow DOM</button>
+</div>
+`;
+
+shadowRoot.getElementById("shadowButton").onclick = () => {
+  const value = shadowRoot.getElementById("shadowInput").value;
+
+  shadowRoot.getElementById("shadowText").textContent =
+    value || "Shadow DOM updated successfully";
+
+  document.getElementById("shadowResult").textContent =
+    "Updated: " + (value || "Default value");
+
+  log("SHADOW_DOM_UPDATED", { value });
+};
+
+// 3. Modal
+const modal = document.getElementById("modal");
+
+document.getElementById("openModal").onclick = () => {
+  modal.classList.remove("hidden");
+
+  document.getElementById("modalResult").textContent =
+    "Modal is open.";
+
+  log("MODAL_OPENED");
+};
+
+document.getElementById("closeModal").onclick = () => {
+  modal.classList.add("hidden");
+
+  log("MODAL_CLOSED");
+};
+
+document.getElementById("saveModal").onclick = () => {
+  const value = document.getElementById("modalInput").value;
+
+  document.getElementById("modalResult").textContent =
+    "Saved: " + value;
+
+  modal.classList.add("hidden");
+
+  log("MODAL_SAVED", { value });
+};
+
+// 4. Form validation
+document.getElementById("testForm").onsubmit = event => {
+  event.preventDefault();
+
+  const data = {
+    name: document.getElementById("fullName").value,
+    email: document.getElementById("email").value,
+    department: document.getElementById("department").value,
+    comments: document.getElementById("comments").value
+  };
+
+  document.getElementById("formResult").textContent =
+    "Successfully submitted: " + JSON.stringify(data);
+
+  log("FORM_SUBMITTED", data);
+};
+
+document.getElementById("testForm").onreset = () => {
+  log("FORM_RESET");
+};
+
+// 5. Table
+let users = [
+  {id:101,name:"John Smith",email:"john@example.com",department:"Engineering",status:"Active"},
+  {id:102,name:"Sarah Wilson",email:"sarah@example.com",department:"QA",status:"Active"},
+  {id:103,name:"David Brown",email:"david@example.com",department:"DevOps",status:"Inactive"},
+  {id:104,name:"Emma Davis",email:"emma@example.com",department:"Product",status:"Active"},
+  {id:105,name:"Michael Lee",email:"michael@example.com",department:"QA",status:"Active"},
+  {id:106,name:"Sophia Taylor",email:"sophia@example.com",department:"Engineering",status:"Inactive"}
+];
+
+let sortKey = "";
+let sortAsc = true;
+
+function renderTable() {
+  const query = document.getElementById("tableSearch").value.toLowerCase();
+
+  let filtered = users.filter(user =>
+    Object.values(user).some(value =>
+      String(value).toLowerCase().includes(query)
+    )
+  );
+
+  if (sortKey) {
+    filtered.sort((a, b) => {
+      const x = a[sortKey];
+      const y = b[sortKey];
+
+      return (typeof x === "number"
+        ? x - y
+        : String(x).localeCompare(String(y))) * (sortAsc ? 1 : -1);
+    });
+  }
+
+  const body = document.getElementById("tableBody");
+  body.replaceChildren();
+
+  filtered.forEach(user => {
+    const tr = document.createElement("tr");
+
+    [user.id,user.name,user.email,user.department].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    const status = document.createElement("td");
+    status.textContent = user.status;
+    status.innerHTML = `<span class="badge">${user.status}</span>`;
+    tr.appendChild(status);
+
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = "View";
+    button.onclick = () => {
+      log("TABLE_RECORD_VIEWED", user);
+      toast("Selected " + user.name);
+    };
+
+    action.appendChild(button);
+    tr.appendChild(action);
+    body.appendChild(tr);
+  });
+
+  document.getElementById("tableResult").textContent =
+    `Showing ${filtered.length} of ${users.length} records.`;
+}
+
+document.getElementById("tableSearch").addEventListener("input", () => {
+  renderTable();
+
+  log("TABLE_SEARCH", {
+    query: document.getElementById("tableSearch").value
   });
 });
 
-document.getElementById("eventBtn").addEventListener("click", () => {
-  send("CUSTOM_TEST_EVENT", {
-    message: "Custom iframe event generated",
-    testId: "IFRAME-" + popupId
+document.querySelectorAll("[data-sort]").forEach(button => {
+  button.onclick = () => {
+    const key = button.dataset.sort;
+
+    sortAsc = sortKey === key ? !sortAsc : true;
+    sortKey = key;
+
+    renderTable();
+
+    log("TABLE_SORTED", { key, ascending: sortAsc });
+  };
+});
+
+renderTable();
+
+// 6. Async loading
+let asyncCounter = 0;
+
+document.getElementById("asyncButton").onclick = () => {
+  const result = document.getElementById("asyncResult");
+
+  asyncCounter++;
+
+  result.textContent = "Loading...";
+
+  log("ASYNC_LOADING_STARTED", { request: asyncCounter });
+
+  setTimeout(() => {
+    result.textContent =
+      "Data loaded successfully! Request ID: " + asyncCounter;
+
+    log("ASYNC_LOADING_COMPLETED", {
+      request: asyncCounter
+    });
+
+  }, 3000);
+};
+
+// 7. Accordion
+document.querySelectorAll(".accordionBtn").forEach(button => {
+  button.onclick = () => {
+    const content = document.getElementById(button.dataset.target);
+
+    content.classList.toggle("hidden");
+
+    log("ACCORDION_TOGGLED", {
+      id: button.dataset.target,
+      visible: !content.classList.contains("hidden")
+    });
+  };
+});
+
+// 8. Tooltip
+document.querySelectorAll(".tooltip").forEach(button => {
+  button.addEventListener("click", () => {
+    log("TOOLTIP_BUTTON_CLICKED", {
+      button: button.textContent.trim()
+    });
   });
 });
-<\/script>
 
-</body>
-</html>`;
-  }
+// 9. Checkbox and radio
+document.getElementById("checkControls").onclick = () => {
+  const permissions = [
+    ...document.querySelectorAll(".permission:checked")
+  ].map(item => item.value);
 
-  // ---------------------------------------
-  // Status and stack management
-  // ---------------------------------------
+  const priority = document.querySelector(
+    'input[name="priority"]:checked'
+  );
 
-  function updateStatus() {
-    countEl.textContent = stack.length;
+  const data = {
+    permissions,
+    priority: priority ? priority.value : "Not selected"
+  };
 
-    statusEl.textContent = stack.length
-      ? stack.map((item, index) => `P${index + 1}`).join(" → ")
-      : "No popups open";
+  document.getElementById("controlResult").textContent =
+    JSON.stringify(data);
 
-    frameCountEl.textContent = stack.length;
+  log("CONTROLS_SELECTED", data);
+};
 
-    document.getElementById("startBtn").disabled =
-      stack.length > 0;
+// 10. Nested visibility
+document.getElementById("toggleParent").onclick = () => {
+  const section = document.getElementById("parentSection");
 
-    document.getElementById("maxDepthDisplay").textContent =
-      maxDepth;
-  }
+  section.classList.toggle("hidden");
 
-  function getTopPopup() {
-    return stack[stack.length - 1] || null;
-  }
-
-  // ---------------------------------------
-  // Popup creation
-  // ---------------------------------------
-
-  function openPopup(level, source = "manual") {
-
-    if (stack.length >= maxDepth) {
-      logEvent("MAX_DEPTH_REACHED", {
-        maxDepth,
-        currentDepth: stack.length
-      }, "error");
-
-      return null;
-    }
-
-    const id = nextId++;
-
-    const popup = document.createElement("section");
-    popup.className = "popup";
-    popup.dataset.id = id;
-
-    const depth = stack.length;
-    const offset = Math.min(depth * 22, 110);
-
-    popup.style.left = `calc(50% + ${offset}px)`;
-    popup.style.top = `calc(50% + ${offset * .55}px)`;
-    popup.style.transform = "translate(-50%, -50%)";
-    popup.style.zIndex = String(++zIndex);
-
-    const header = document.createElement("div");
-    header.className = "popup-header";
-
-    const title = document.createElement("span");
-    title.innerHTML =
-      `POPUP ${level}<small> · Layer ${depth + 1}</small>`;
-
-    const closeButton = document.createElement("button");
-    closeButton.className = "popup-close";
-    closeButton.type = "button";
-    closeButton.textContent = "✕";
-    closeButton.setAttribute("aria-label", `Close popup ${level}`);
-
-    header.appendChild(title);
-    header.appendChild(closeButton);
-
-    const frame = document.createElement("iframe");
-    frame.title = `Popup ${level} iframe`;
-    frame.id = `iframe-${id}`;
-    frame.setAttribute("sandbox", "allow-scripts allow-forms");
-    frame.srcdoc = iframeDocument(level, id);
-
-    popup.appendChild(header);
-    popup.appendChild(frame);
-
-    closeButton.addEventListener("click", () => {
-      closePopup(id, "header");
-    });
-
-    popup.addEventListener("pointerdown", () => {
-      bringToFront(id);
-    });
-
-    enableDragging(popup, header);
-
-    root.appendChild(popup);
-
-    stack.push({
-      id,
-      element: popup,
-      frame,
-      level
-    });
-
-    logEvent("POPUP_OPENED", {
-      id,
-      level,
-      depth: stack.length,
-      source
-    }, "success");
-
-    updateStatus();
-
-    return id;
-  }
-
-  // ---------------------------------------
-  // Popup closing
-  // ---------------------------------------
-
-  function closePopup(id, source = "manual") {
-
-    const index = stack.findIndex(item => item.id === id);
-
-    if (index === -1) return;
-
-    const removed = stack.splice(index);
-
-    removed.forEach(item => {
-      item.element.remove();
-
-      logEvent("POPUP_CLOSED", {
-        id: item.id,
-        level: item.level,
-        source,
-        cascade: item.id !== id
-      });
-    });
-
-    updateStatus();
-  }
-
-  function closeTopPopup(source = "keyboard") {
-    const top = getTopPopup();
-
-    if (top) closePopup(top.id, source);
-  }
-
-  function resetAll() {
-    stopStress();
-
-    while (stack.length) {
-      const item = stack.pop();
-      item.element.remove();
-    }
-
-    logEvent("ALL_POPUPS_RESET", {}, "success");
-    updateStatus();
-  }
-
-  // ---------------------------------------
-  // Bring popup to front
-  // ---------------------------------------
-
-  function bringToFront(id) {
-
-    const item = stack.find(x => x.id === id);
-
-    if (!item) return;
-
-    item.element.style.zIndex = String(++zIndex);
-
-    logEvent("POPUP_BROUGHT_TO_FRONT", {
-      id,
-      level: item.level
-    });
-  }
-
-  // ---------------------------------------
-  // Drag and drop popup
-  // ---------------------------------------
-
-  function enableDragging(popup, header) {
-
-    let startX = 0;
-    let startY = 0;
-    let initialLeft = 0;
-    let initialTop = 0;
-    let dragging = false;
-
-    header.addEventListener("pointerdown", event => {
-
-      if (event.target.closest("button")) return;
-
-      const rect = popup.getBoundingClientRect();
-
-      dragging = true;
-      startX = event.clientX;
-      startY = event.clientY;
-      initialLeft = rect.left;
-      initialTop = rect.top;
-
-      header.setPointerCapture(event.pointerId);
-    });
-
-    header.addEventListener("pointermove", event => {
-
-      if (!dragging) return;
-
-      const newLeft = Math.max(
-        0,
-        Math.min(
-          window.innerWidth - popup.offsetWidth,
-          initialLeft + event.clientX - startX
-        )
-      );
-
-      const newTop = Math.max(
-        0,
-        Math.min(
-          window.innerHeight - popup.offsetHeight,
-          initialTop + event.clientY - startY
-        )
-      );
-
-      popup.style.left = newLeft + "px";
-      popup.style.top = newTop + "px";
-      popup.style.transform = "none";
-    });
-
-    function endDrag() {
-      if (!dragging) return;
-
-      dragging = false;
-
-      logEvent("POPUP_DRAGGED", {
-        id: popup.dataset.id
-      });
-    }
-
-    header.addEventListener("pointerup", endDrag);
-    header.addEventListener("pointercancel", endDrag);
-  }
-
-  // ---------------------------------------
-  // Secure iframe message source validation
-  // ---------------------------------------
-
-  window.addEventListener("message", event => {
-
-    // Sandbox without allow-same-origin gives the iframe
-    // an opaque origin. Validate the actual Window reference.
-    const data = event.data;
-
-    if (!data || typeof data !== "object") return;
-
-    const sourceItem = stack.find(
-      item => item.id === Number(data.sourceId)
-    );
-
-    if (!sourceItem) {
-      logEvent("INVALID_IFRAME_MESSAGE", {
-        reason: "Unknown popup ID",
-        sourceId: data.sourceId
-      }, "error");
-
-      return;
-    }
-
-    if (event.source !== sourceItem.frame.contentWindow) {
-      logEvent("INVALID_IFRAME_MESSAGE", {
-        reason: "Iframe source mismatch",
-        sourceId: data.sourceId
-      }, "error");
-
-      return;
-    }
-
-    if (typeof data.type !== "string") return;
-
-    const allowedTypes = [
-      "OPEN_NESTED_POPUP",
-      "CLOSE_POPUP",
-      "INPUT_CHANGE",
-      "DROPDOWN_CHANGE",
-      "DYNAMIC_CONTENT_UPDATED",
-      "CUSTOM_TEST_EVENT"
-    ];
-
-    if (!allowedTypes.includes(data.type)) {
-      logEvent("INVALID_IFRAME_MESSAGE", {
-        reason: "Unknown message type",
-        type: data.type
-      }, "error");
-
-      return;
-    }
-
-    if (
-      !data.details ||
-      typeof data.details !== "object" ||
-      Array.isArray(data.details)
-    ) {
-      data.details = {};
-    }
-
-    switch (data.type) {
-
-      case "OPEN_NESTED_POPUP": {
-
-        const top = getTopPopup();
-
-        if (!top || top.id !== sourceItem.id) {
-          logEvent("NESTED_POPUP_REJECTED", {
-            sourceId: sourceItem.id,
-            reason: "Source is not the top popup"
-          }, "error");
-
-          return;
-        }
-
-        openPopup(sourceItem.level + 1, "iframe");
-        break;
-      }
-
-      case "CLOSE_POPUP":
-        closePopup(sourceItem.id, "iframe");
-        break;
-
-      case "INPUT_CHANGE":
-        logEvent("IFRAME_INPUT_CHANGED", {
-          popupId: sourceItem.id,
-          value: String(data.details.value || "").slice(0, 200)
-        });
-        break;
-
-      case "DROPDOWN_CHANGE":
-        logEvent("IFRAME_DROPDOWN_CHANGED", {
-          popupId: sourceItem.id,
-          value: String(data.details.value || "").slice(0, 100)
-        });
-        break;
-
-      case "DYNAMIC_CONTENT_UPDATED":
-        logEvent("DYNAMIC_CONTENT_UPDATED", {
-          popupId: sourceItem.id,
-          version: data.details.version
-        }, "success");
-        break;
-
-      case "CUSTOM_TEST_EVENT":
-        logEvent("CUSTOM_IFRAME_EVENT", {
-          popupId: sourceItem.id,
-          message: String(data.details.message || "").slice(0, 200),
-          testId: String(data.details.testId || "").slice(0, 100)
-        });
-        break;
-    }
+  log("PARENT_VISIBILITY_CHANGED", {
+    visible: !section.classList.contains("hidden")
   });
+};
 
-  // ---------------------------------------
-  // Random stress test
-  // ---------------------------------------
+document.getElementById("toggleChild").onclick = event => {
+  event.stopPropagation();
 
-  function startStress() {
+  const child = document.getElementById("childSection");
 
-    if (stressRunning) return;
+  child.classList.toggle("hidden");
 
-    stressRunning = true;
+  log("CHILD_VISIBILITY_CHANGED", {
+    visible: !child.classList.contains("hidden")
+  });
+};
 
-    document.getElementById("stressBtn").disabled = true;
-    document.getElementById("stopStressBtn").disabled = false;
-    document.getElementById("startBtn").disabled = true;
+// 11. Logs
+document.getElementById("clearLogs").onclick = () => {
+  logs.length = 0;
+  document.getElementById("logs").textContent = "Logs cleared.";
 
-    logEvent("STRESS_TEST_STARTED", {
-      maxDepth,
-      interval: stressInterval,
-      mode: stressMode
-    }, "success");
+  log("LOGS_CLEARED");
+};
 
-    if (stack.length === 0) {
-      openPopup(1, "stress");
-    }
+document.getElementById("exportLogs").onclick = () => {
+  const blob = new Blob(
+    [JSON.stringify(logs, null, 2)],
+    {type: "application/json"}
+  );
 
-    stressTimer = setInterval(() => {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
 
-      if (!stressRunning) return;
+  anchor.href = url;
+  anchor.download = "contextqa-automation-logs.json";
+  anchor.click();
 
-      if (stressMode === "open") {
+  URL.revokeObjectURL(url);
 
-        if (stack.length < maxDepth) {
-          const top = getTopPopup();
-          openPopup(top ? top.level + 1 : 1, "stress");
-        } else {
-          logEvent("STRESS_TEST_MAX_DEPTH", {
-            depth: stack.length
-          });
-          stopStress();
-        }
+  log("LOGS_EXPORTED", { count: logs.length });
+};
 
-      } else if (stressMode === "cycle") {
-
-        if (stack.length < maxDepth) {
-
-          const top = getTopPopup();
-
-          openPopup(top ? top.level + 1 : 1, "stress");
-
-        } else {
-
-          closeTopPopup("stress-cycle");
-
-          if (stack.length === 0) {
-            openPopup(1, "stress-cycle");
-          }
-        }
-      }
-
-    }, stressInterval);
+// Keyboard interaction
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+    modal.classList.add("hidden");
+    log("MODAL_CLOSED_BY_ESCAPE");
   }
+});
 
-  function stopStress() {
-
-    if (stressTimer) {
-      clearInterval(stressTimer);
-      stressTimer = null;
-    }
-
-    if (stressRunning) {
-      logEvent("STRESS_TEST_STOPPED", {
-        remainingPopups: stack.length
-      });
-    }
-
-    stressRunning = false;
-
-    document.getElementById("stressBtn").disabled = false;
-    document.getElementById("stopStressBtn").disabled = true;
-
-    updateStatus();
-  }
-
-  // ---------------------------------------
-  // Keyboard support
-  // ---------------------------------------
-
-  window.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-      event.preventDefault();
-
-      closeTopPopup("escape-key");
-    }
-  });
-
-  // ---------------------------------------
-  // Configuration
-  // ---------------------------------------
-
-  document.getElementById("applyConfigBtn").addEventListener("click", () => {
-
-    const depth = Number(
-      document.getElementById("maxDepth").value
-    );
-
-    const interval = Number(
-      document.getElementById("stressSpeed").value
-    );
-
-    const mode = document.getElementById("stressMode").value;
-
-    if (
-      !Number.isInteger(depth) ||
-      depth < 1 ||
-      depth > 30 ||
-      !Number.isInteger(interval) ||
-      interval < 200 ||
-      interval > 10000
-    ) {
-      logEvent("INVALID_CONFIGURATION", {
-        depth,
-        interval
-      }, "error");
-
-      return;
-    }
-
-    maxDepth = depth;
-    stressInterval = interval;
-    stressMode = mode;
-
-    document.getElementById("maxDepth").value = depth;
-    document.getElementById("stressSpeed").value = interval;
-
-    updateStatus();
-
-    logEvent("CONFIGURATION_UPDATED", {
-      maxDepth,
-      stressInterval,
-      stressMode
-    }, "success");
-  });
-
-  // ---------------------------------------
-  // Export and clear logs
-  // ---------------------------------------
-
-  document.getElementById("clearLogBtn").addEventListener("click", () => {
-
-    eventHistory.length = 0;
-    eventCountEl.textContent = "0";
-
-    logEl.textContent = "Log cleared. Waiting for interactions...";
-    logInitialized = false;
-  });
-
-  document.getElementById("exportLogBtn").addEventListener("click", () => {
-
-    const blob = new Blob(
-      [JSON.stringify(eventHistory, null, 2)],
-      { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-
-    anchor.href = url;
-    anchor.download = "nested-iframe-stress-test-log.json";
-
-    anchor.click();
-
-    URL.revokeObjectURL(url);
-
-    logEvent("EVENT_LOG_EXPORTED", {
-      events: eventHistory.length
-    }, "success");
-  });
-
-  // ---------------------------------------
-  // Main controls
-  // ---------------------------------------
-
-  document.getElementById("startBtn").addEventListener("click", () => {
-    openPopup(1, "manual");
-  });
-
-  document.getElementById("resetBtn").addEventListener("click", resetAll);
-
-  document.getElementById("stressBtn").addEventListener("click", startStress);
-
-  document.getElementById("stopStressBtn").addEventListener("click", stopStress);
-
-  window.addEventListener("resize", () => {
-    logEvent("WINDOW_RESIZED", {
-      width: window.innerWidth,
-      height: window.innerHeight
-    });
-  });
-
-  // ---------------------------------------
-  // Initialization
-  // ---------------------------------------
-
-  updateStatus();
-
-  logEvent("PLAYGROUND_INITIALIZED", {
-    version: "2.0",
-    maxDepth,
-    features: [
-      "Nested iframes",
-      "Random stress mode",
-      "Interaction recorder",
-      "Dynamic iframe content",
-      "Popup dragging",
-      "Bring to front",
-      "Escape key support",
-      "Message source validation",
-      "Event export"
-    ]
-  }, "success");
+log("PLAYGROUND_INITIALIZED", {
+  version: "3.0",
+  modules: 11
+});
 
 })();
 </script>

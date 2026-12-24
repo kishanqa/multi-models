@@ -1,176 +1,1182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nested Iframe Popup Stress Test</title>
+<title>Nested Iframe Popup Stress Test - V2</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: Inter, Arial, sans-serif; color: #172033;
-    background: radial-gradient(circle at top left, #e7f0ff, #f5f7fb 55%, #e9edf5);
-    min-height: 100vh;
-  }
-  .page { max-width: 1050px; margin: 0 auto; padding: 54px 24px; }
-  .hero {
-    background: white; border: 1px solid #e1e7f0; border-radius: 20px;
-    padding: 34px; box-shadow: 0 18px 55px rgba(25,45,80,.09);
-  }
-  .eyebrow { color: #4769bd; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  h1 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 42px); }
-  p { color: #5e6b80; line-height: 1.6; }
-  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
-  button {
-    border:0; border-radius:10px; padding:12px 17px; font-weight:700;
-    cursor:pointer; background:#315bd6; color:white;
-  }
-  button.secondary { background:#edf1f8; color:#25334d; }
-  button:disabled { opacity:.45; cursor:not-allowed; }
-  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:20px; }
-  .info { background:#f7f9fd; border:1px solid #e7ecf4; padding:16px; border-radius:12px; }
-  .info strong { display:block; font-size:22px; margin-bottom:4px; }
-  #stackStatus { font-weight:700; color:#315bd6; }
-  #overlayRoot { position:fixed; inset:0; pointer-events:none; z-index:1000; }
-  .popup {
-    position:absolute; width:min(560px, calc(100vw - 32px)); height:min(390px, calc(100vh - 32px));
-    background:#fff; border:1px solid #cbd5e4; border-radius:15px; overflow:hidden;
-    box-shadow:0 24px 75px rgba(10,20,40,.28); pointer-events:auto;
-    display:flex; flex-direction:column;
-  }
-  .popup-header {
-    height:52px; flex:0 0 52px; display:flex; align-items:center; justify-content:space-between;
-    padding:0 14px; background:#18243b; color:#fff; font-size:13px; font-weight:800;
-  }
-  .popup-header small { color:#c4d0e4; font-weight:500; margin-left:8px; }
-  .popup-close { background:#34435e; padding:6px 10px; border-radius:7px; }
-  .popup iframe { width:100%; height:100%; border:0; background:white; }
-  .hint { font-size:13px; color:#7b8798; margin-top:18px; }
-  @media (max-width:600px) {
-    .page { padding:20px 12px; } .hero { padding:22px; }
-    .popup { height:min(360px, calc(100vh - 24px)); }
-  }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: #172033;
+  background: radial-gradient(circle at top left, #e7f0ff, #f5f7fb 55%, #e9edf5);
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #315bd6;
+  color: white;
+}
+
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+button.secondary { background: #edf1f8; color: #25334d; }
+button.danger { background: #d94343; color: white; }
+button.success { background: #16845c; color: white; }
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 22px;
+}
+
+.hero, .panel {
+  background: white;
+  border: 1px solid #e1e7f0;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 35px rgba(25,45,80,.07);
+}
+
+.eyebrow {
+  color: #4769bd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 10px 0; font-size: clamp(27px, 4vw, 38px); }
+h2 { font-size: 19px; margin-top: 0; }
+
+p { color: #66748a; line-height: 1.6; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.info {
+  background: #f7f9fd;
+  border: 1px solid #e7ecf4;
+  padding: 15px;
+  border-radius: 11px;
+}
+
+.info strong {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+.info span { color: #68768a; font-size: 12px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 13px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #526078;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #ccd5e3;
+  border-radius: 8px;
+  background: white;
+  min-width: 125px;
+}
+
+.status {
+  padding: 11px;
+  background: #f1f5fc;
+  border-radius: 9px;
+  margin-top: 15px;
+  color: #315bd6;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.log-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#eventLog {
+  height: 220px;
+  overflow: auto;
+  background: #111c30;
+  color: #b9d2f7;
+  border-radius: 10px;
+  padding: 13px;
+  font: 12px/1.7 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log-entry.error { color: #ff8888; }
+.log-entry.success { color: #8ce2b5; }
+
+#overlayRoot {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.popup {
+  position: absolute;
+  width: min(560px, calc(100vw - 28px));
+  height: min(410px, calc(100vh - 28px));
+  background: white;
+  border: 1px solid #cbd5e4;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 24px 75px rgba(10,20,40,.28);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-header {
+  height: 52px;
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #18243b;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.popup-header:active { cursor: grabbing; }
+
+.popup-header small {
+  color: #c4d0e4;
+  font-weight: 500;
+  margin-left: 7px;
+}
+
+.popup-close {
+  background: #34435e;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.popup iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+  flex: 1;
+}
+
+.hint {
+  font-size: 12px;
+  color: #7b8798;
+  margin-top: 14px;
+}
+
+@media(max-width:600px) {
+  .page { padding: 15px 10px; }
+  .hero, .panel { padding: 18px; }
+  .popup { height: min(370px, calc(100vh - 20px)); }
+}
 </style>
 </head>
+
 <body>
+
 <main class="page">
+
   <section class="hero">
-    <div class="eyebrow">ContextQA · Automation stress scenario</div>
+    <div class="eyebrow">ContextQA · Automation stress scenario · V2</div>
+
     <h1>Nested Iframe Popup Playground</h1>
+
     <p>
-      Open a popup, then use the button inside its iframe to open another popup on top.
-      Every popup hosts its own iframe document. Keep stacking layers to test iframe
-      switching, locator scoping, focus handling, overlays, and close behaviour.
+      Test nested iframe switching, duplicate locators, dynamic DOM changes,
+      popup stacking, focus management, auto-healing and close behavior.
+      Every popup contains an independent iframe document.
     </p>
+
     <div class="actions">
       <button id="startBtn">Open Popup 1</button>
-      <button class="secondary" id="resetBtn">Close all / Reset</button>
+      <button class="secondary" id="resetBtn">Close All / Reset</button>
+      <button class="success" id="stressBtn">Start Random Stress</button>
+      <button class="danger" id="stopStressBtn" disabled>Stop Stress</button>
     </div>
+
     <div class="info-grid">
-      <div class="info"><strong id="count">0</strong><span>Open popup layers</span></div>
-      <div class="info"><strong>1 iframe</strong><span>Inside every popup</span></div>
-      <div class="info"><strong>Unlimited*</strong><span>Stack depth (browser limits apply)</span></div>
+      <div class="info">
+        <strong id="count">0</strong>
+        <span>Open popup layers</span>
+      </div>
+      <div class="info">
+        <strong id="maxDepthDisplay">10</strong>
+        <span>Maximum depth</span>
+      </div>
+      <div class="info">
+        <strong id="eventCount">0</strong>
+        <span>Recorded events</span>
+      </div>
+      <div class="info">
+        <strong id="frameCount">0</strong>
+        <span>Active iframes</span>
+      </div>
     </div>
-    <p class="hint">Current stack: <span id="stackStatus">No popups open</span></p>
-    <p class="hint">*For practical automation runs, try 5–10 layers first. Each layer is a separate iframe document.</p>
+
+    <div class="status">
+      Current stack: <span id="stackStatus">No popups open</span>
+    </div>
+
+    <p class="hint">
+      Tip: Start with 5–10 layers. Every popup has a separate iframe.
+      Click a popup header to bring it to the front. Drag the header to move it.
+    </p>
   </section>
+
+  <section class="panel">
+    <h2>Stress Test Configuration</h2>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="maxDepth">Maximum popup depth</label>
+        <input id="maxDepth" type="number" min="1" max="30" value="10">
+      </div>
+
+      <div class="control-group">
+        <label for="stressSpeed">Stress interval (ms)</label>
+        <input id="stressSpeed" type="number" min="200" max="10000" value="1200">
+      </div>
+
+      <div class="control-group">
+        <label for="stressMode">Stress behavior</label>
+        <select id="stressMode">
+          <option value="open">Open nested popups</option>
+          <option value="cycle">Open and close cycle</option>
+        </select>
+      </div>
+
+      <button id="applyConfigBtn" class="secondary">Apply Configuration</button>
+    </div>
+
+    <p class="hint">
+      Maximum supported configuration: 30 layers. Actual browser resource
+      limits may be reached earlier.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Interaction Recorder</h2>
+
+    <div class="log-toolbar">
+      <span class="hint">Live popup and iframe activity</span>
+      <div class="actions" style="margin:0">
+        <button class="secondary" id="clearLogBtn">Clear Log</button>
+        <button class="secondary" id="exportLogBtn">Export Log</button>
+      </div>
+    </div>
+
+    <div id="eventLog">
+      Waiting for automation interactions...
+    </div>
+  </section>
+
 </main>
+
 <div id="overlayRoot"></div>
+
 <script>
 (() => {
-  const root = document.getElementById('overlayRoot');
-  const countEl = document.getElementById('count');
-  const statusEl = document.getElementById('stackStatus');
+  "use strict";
+
+  const root = document.getElementById("overlayRoot");
+  const countEl = document.getElementById("count");
+  const statusEl = document.getElementById("stackStatus");
+  const eventCountEl = document.getElementById("eventCount");
+  const frameCountEl = document.getElementById("frameCount");
+  const logEl = document.getElementById("eventLog");
+
   const stack = [];
+  const eventHistory = [];
+
   let nextId = 1;
+  let maxDepth = 10;
+  let stressInterval = 1200;
+  let stressTimer = null;
+  let stressRunning = false;
+  let stressMode = "open";
+  let zIndex = 1001;
+  let logInitialized = false;
+
+  // ---------------------------------------
+  // Interaction Recorder
+  // ---------------------------------------
+
+  function logEvent(type, details = {}, status = "info") {
+    const entry = {
+      timestamp: new Date().toISOString(),
+      type,
+      details
+    };
+
+    eventHistory.push(entry);
+
+    const line =
+      `[${new Date().toLocaleTimeString()}] ${type} | ` +
+      JSON.stringify(details);
+
+    const div = document.createElement("div");
+    div.className = "log-entry " + status;
+    div.textContent = line;
+
+    if (!logInitialized) {
+      logEl.textContent = "";
+      logInitialized = true;
+    }
+
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+
+    eventCountEl.textContent = eventHistory.length;
+  }
+
+  // ---------------------------------------
+  // Iframe document generator
+  // ---------------------------------------
 
   function iframeDocument(level, id) {
-    const safeLevel = Number(level);
+
     return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <style>
-*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;color:#1d293b;background:linear-gradient(145deg,#fff,#f3f6fc)}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e7edff;color:#315bd6;font-size:11px;font-weight:800}
-h2{font-size:22px;margin:13px 0 8px}p{font-size:13px;line-height:1.5;color:#64748b}
-.field{margin:13px 0}label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
-input,select{width:100%;padding:10px;border:1px solid #ccd5e3;border-radius:8px;background:white}
-button{border:0;border-radius:8px;padding:11px 13px;font-weight:700;cursor:pointer;background:#315bd6;color:white}
-button.alt{background:#e9eef7;color:#25334d}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.meta{margin-top:15px;padding:10px;background:#f0f4fa;border-radius:8px;font-size:11px;color:#56657b}
-</style></head><body>
-<span class="pill">IFRAME CONTENT · LEVEL ${safeLevel}</span>
-<h2>Popup ${safeLevel}</h2>
-<p>This popup is a separate iframe. Open the next layer to place another iframe popup above this one.</p>
-<div class="field"><label>Test field ${safeLevel}</label><input id="field${safeLevel}" placeholder="Enter value for popup ${safeLevel}" /></div>
-<div class="field"><label>Choose an option</label><select><option>Option A</option><option>Option B</option><option>Option C</option></select></div>
-<div class="row">
-  <button id="next">Open Popup ${safeLevel + 1} on top</button>
-  <button class="alt" id="close">Close this popup</button>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #1d293b;
+  background: linear-gradient(145deg,#fff,#f3f6fc);
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e7edff;
+  color: #315bd6;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+h2 { font-size: 22px; margin: 13px 0 8px; }
+
+p { font-size: 13px; line-height: 1.5; color: #64748b; }
+
+.field { margin: 13px 0; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccd5e3;
+  border-radius: 8px;
+  background: white;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #315bd6;
+  color: white;
+}
+
+button.alt { background: #e9eef7; color: #25334d; }
+button.green { background: #16845c; }
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.meta {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f0f4fa;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #56657b;
+}
+
+#dynamicArea {
+  padding: 10px;
+  background: #f8f5ff;
+  border: 1px solid #e4dafa;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<span class="pill">IFRAME CONTENT · LEVEL ${level}</span>
+
+<h2 id="popupHeading">Popup ${level}</h2>
+
+<p>
+  This is iframe ${id}. Each popup has an independent document
+  and its own DOM elements.
+</p>
+
+<div class="field">
+  <label>Test field ${level}</label>
+  <input
+    id="field${level}"
+    placeholder="Enter value for popup ${level}"
+  />
 </div>
-<div class="meta">Frame ID: iframe-${id} · Layer: ${safeLevel} · Each popup contains its own iframe.</div>
+
+<div class="field">
+  <label>Choose an option</label>
+  <select id="option${level}">
+    <option>Option A</option>
+    <option>Option B</option>
+    <option>Option C</option>
+  </select>
+</div>
+
+<div class="row">
+  <button id="next">Open Popup ${level + 1} on top</button>
+
+  <button class="alt" id="close">
+    Close this popup
+  </button>
+</div>
+
+<div class="row">
+  <button class="green" id="dynamicBtn">
+    Update Dynamic Content
+  </button>
+
+  <button class="alt" id="eventBtn">
+    Generate Test Event
+  </button>
+</div>
+
+<div id="dynamicArea">
+  Dynamic content version: 1
+</div>
+
+<div class="meta">
+  Frame ID: iframe-${id} · Layer: ${level}
+  · Unique popup ID: ${id}
+</div>
+
 <script>
-document.getElementById('next').addEventListener('click',()=>parent.postMessage({type:'OPEN_NESTED_POPUP',sourceId:${id},level:${safeLevel+1}},'*'));
-document.getElementById('close').addEventListener('click',()=>parent.postMessage({type:'CLOSE_POPUP',sourceId:${id}},'*'));
+const popupId = ${id};
+const level = ${level};
+
+function send(type, details = {}) {
+  parent.postMessage({
+    type,
+    sourceId: popupId,
+    level,
+    details
+  }, "*");
+}
+
+document.getElementById("next").addEventListener("click", () => {
+  send("OPEN_NESTED_POPUP");
+});
+
+document.getElementById("close").addEventListener("click", () => {
+  send("CLOSE_POPUP");
+});
+
+document.getElementById("field${level}").addEventListener("input", event => {
+  send("INPUT_CHANGE", {
+    value: event.target.value
+  });
+});
+
+document.getElementById("option${level}").addEventListener("change", event => {
+  send("DROPDOWN_CHANGE", {
+    value: event.target.value
+  });
+});
+
+let dynamicVersion = 1;
+
+document.getElementById("dynamicBtn").addEventListener("click", () => {
+  dynamicVersion++;
+
+  const area = document.getElementById("dynamicArea");
+
+  area.innerHTML = \`
+    Dynamic content version: \${dynamicVersion}
+    <br><br>
+    <span id="dynamicTarget">
+      Updated target for popup \${popupId}
+    </span>
+    <br><br>
+    <input id="dynamicInput" placeholder="Dynamic input \${dynamicVersion}">
+  \`;
+
+  send("DYNAMIC_CONTENT_UPDATED", {
+    version: dynamicVersion
+  });
+});
+
+document.getElementById("eventBtn").addEventListener("click", () => {
+  send("CUSTOM_TEST_EVENT", {
+    message: "Custom iframe event generated",
+    testId: "IFRAME-" + popupId
+  });
+});
 <\/script>
-</body></html>`;
+
+</body>
+</html>`;
   }
+
+  // ---------------------------------------
+  // Status and stack management
+  // ---------------------------------------
 
   function updateStatus() {
     countEl.textContent = stack.length;
-    statusEl.textContent = stack.length ? stack.map((x, i) => `P${i + 1}`).join(' → ') : 'No popups open';
-    document.getElementById('startBtn').disabled = stack.length > 0;
+
+    statusEl.textContent = stack.length
+      ? stack.map((item, index) => `P${index + 1}`).join(" → ")
+      : "No popups open";
+
+    frameCountEl.textContent = stack.length;
+
+    document.getElementById("startBtn").disabled =
+      stack.length > 0;
+
+    document.getElementById("maxDepthDisplay").textContent =
+      maxDepth;
   }
 
-  function openPopup(level) {
+  function getTopPopup() {
+    return stack[stack.length - 1] || null;
+  }
+
+  // ---------------------------------------
+  // Popup creation
+  // ---------------------------------------
+
+  function openPopup(level, source = "manual") {
+
+    if (stack.length >= maxDepth) {
+      logEvent("MAX_DEPTH_REACHED", {
+        maxDepth,
+        currentDepth: stack.length
+      }, "error");
+
+      return null;
+    }
+
     const id = nextId++;
-    const popup = document.createElement('section');
-    popup.className = 'popup';
+
+    const popup = document.createElement("section");
+    popup.className = "popup";
     popup.dataset.id = id;
+
     const depth = stack.length;
     const offset = Math.min(depth * 22, 110);
+
     popup.style.left = `calc(50% + ${offset}px)`;
     popup.style.top = `calc(50% + ${offset * .55}px)`;
-    popup.style.transform = 'translate(-50%, -50%)';
-    popup.style.zIndex = String(1001 + depth);
-    popup.innerHTML = `<div class="popup-header"><span>POPUP ${level}<small> · Layer ${depth + 1}</small></span><button class="popup-close" type="button">✕</button></div>`;
-    const frame = document.createElement('iframe');
+    popup.style.transform = "translate(-50%, -50%)";
+    popup.style.zIndex = String(++zIndex);
+
+    const header = document.createElement("div");
+    header.className = "popup-header";
+
+    const title = document.createElement("span");
+    title.innerHTML =
+      `POPUP ${level}<small> · Layer ${depth + 1}</small>`;
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "popup-close";
+    closeButton.type = "button";
+    closeButton.textContent = "✕";
+    closeButton.setAttribute("aria-label", `Close popup ${level}`);
+
+    header.appendChild(title);
+    header.appendChild(closeButton);
+
+    const frame = document.createElement("iframe");
     frame.title = `Popup ${level} iframe`;
     frame.id = `iframe-${id}`;
-    frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+    frame.setAttribute("sandbox", "allow-scripts allow-forms");
     frame.srcdoc = iframeDocument(level, id);
+
+    popup.appendChild(header);
     popup.appendChild(frame);
-    popup.querySelector('.popup-close').addEventListener('click', () => closePopup(id));
+
+    closeButton.addEventListener("click", () => {
+      closePopup(id, "header");
+    });
+
+    popup.addEventListener("pointerdown", () => {
+      bringToFront(id);
+    });
+
+    enableDragging(popup, header);
+
     root.appendChild(popup);
-    stack.push({id, element: popup, level});
+
+    stack.push({
+      id,
+      element: popup,
+      frame,
+      level
+    });
+
+    logEvent("POPUP_OPENED", {
+      id,
+      level,
+      depth: stack.length,
+      source
+    }, "success");
+
     updateStatus();
+
+    return id;
   }
 
-  function closePopup(id) {
+  // ---------------------------------------
+  // Popup closing
+  // ---------------------------------------
+
+  function closePopup(id, source = "manual") {
+
     const index = stack.findIndex(item => item.id === id);
+
     if (index === -1) return;
-    // Closing a parent also removes every popup stacked above it.
-    stack.splice(index).forEach(item => item.element.remove());
+
+    const removed = stack.splice(index);
+
+    removed.forEach(item => {
+      item.element.remove();
+
+      logEvent("POPUP_CLOSED", {
+        id: item.id,
+        level: item.level,
+        source,
+        cascade: item.id !== id
+      });
+    });
+
     updateStatus();
   }
 
-  window.addEventListener('message', event => {
-    if (event.source === window) return;
-    const data = event.data || {};
-    if (data.type === 'OPEN_NESTED_POPUP') {
-      const sourceIndex = stack.findIndex(item => item.id === data.sourceId);
-      if (sourceIndex !== -1 && sourceIndex === stack.length - 1) openPopup(data.level);
+  function closeTopPopup(source = "keyboard") {
+    const top = getTopPopup();
+
+    if (top) closePopup(top.id, source);
+  }
+
+  function resetAll() {
+    stopStress();
+
+    while (stack.length) {
+      const item = stack.pop();
+      item.element.remove();
     }
-    if (data.type === 'CLOSE_POPUP') closePopup(data.sourceId);
+
+    logEvent("ALL_POPUPS_RESET", {}, "success");
+    updateStatus();
+  }
+
+  // ---------------------------------------
+  // Bring popup to front
+  // ---------------------------------------
+
+  function bringToFront(id) {
+
+    const item = stack.find(x => x.id === id);
+
+    if (!item) return;
+
+    item.element.style.zIndex = String(++zIndex);
+
+    logEvent("POPUP_BROUGHT_TO_FRONT", {
+      id,
+      level: item.level
+    });
+  }
+
+  // ---------------------------------------
+  // Drag and drop popup
+  // ---------------------------------------
+
+  function enableDragging(popup, header) {
+
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+    let dragging = false;
+
+    header.addEventListener("pointerdown", event => {
+
+      if (event.target.closest("button")) return;
+
+      const rect = popup.getBoundingClientRect();
+
+      dragging = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      initialLeft = rect.left;
+      initialTop = rect.top;
+
+      header.setPointerCapture(event.pointerId);
+    });
+
+    header.addEventListener("pointermove", event => {
+
+      if (!dragging) return;
+
+      const newLeft = Math.max(
+        0,
+        Math.min(
+          window.innerWidth - popup.offsetWidth,
+          initialLeft + event.clientX - startX
+        )
+      );
+
+      const newTop = Math.max(
+        0,
+        Math.min(
+          window.innerHeight - popup.offsetHeight,
+          initialTop + event.clientY - startY
+        )
+      );
+
+      popup.style.left = newLeft + "px";
+      popup.style.top = newTop + "px";
+      popup.style.transform = "none";
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+
+      dragging = false;
+
+      logEvent("POPUP_DRAGGED", {
+        id: popup.dataset.id
+      });
+    }
+
+    header.addEventListener("pointerup", endDrag);
+    header.addEventListener("pointercancel", endDrag);
+  }
+
+  // ---------------------------------------
+  // Secure iframe message source validation
+  // ---------------------------------------
+
+  window.addEventListener("message", event => {
+
+    // Sandbox without allow-same-origin gives the iframe
+    // an opaque origin. Validate the actual Window reference.
+    const data = event.data;
+
+    if (!data || typeof data !== "object") return;
+
+    const sourceItem = stack.find(
+      item => item.id === Number(data.sourceId)
+    );
+
+    if (!sourceItem) {
+      logEvent("INVALID_IFRAME_MESSAGE", {
+        reason: "Unknown popup ID",
+        sourceId: data.sourceId
+      }, "error");
+
+      return;
+    }
+
+    if (event.source !== sourceItem.frame.contentWindow) {
+      logEvent("INVALID_IFRAME_MESSAGE", {
+        reason: "Iframe source mismatch",
+        sourceId: data.sourceId
+      }, "error");
+
+      return;
+    }
+
+    if (typeof data.type !== "string") return;
+
+    const allowedTypes = [
+      "OPEN_NESTED_POPUP",
+      "CLOSE_POPUP",
+      "INPUT_CHANGE",
+      "DROPDOWN_CHANGE",
+      "DYNAMIC_CONTENT_UPDATED",
+      "CUSTOM_TEST_EVENT"
+    ];
+
+    if (!allowedTypes.includes(data.type)) {
+      logEvent("INVALID_IFRAME_MESSAGE", {
+        reason: "Unknown message type",
+        type: data.type
+      }, "error");
+
+      return;
+    }
+
+    if (
+      !data.details ||
+      typeof data.details !== "object" ||
+      Array.isArray(data.details)
+    ) {
+      data.details = {};
+    }
+
+    switch (data.type) {
+
+      case "OPEN_NESTED_POPUP": {
+
+        const top = getTopPopup();
+
+        if (!top || top.id !== sourceItem.id) {
+          logEvent("NESTED_POPUP_REJECTED", {
+            sourceId: sourceItem.id,
+            reason: "Source is not the top popup"
+          }, "error");
+
+          return;
+        }
+
+        openPopup(sourceItem.level + 1, "iframe");
+        break;
+      }
+
+      case "CLOSE_POPUP":
+        closePopup(sourceItem.id, "iframe");
+        break;
+
+      case "INPUT_CHANGE":
+        logEvent("IFRAME_INPUT_CHANGED", {
+          popupId: sourceItem.id,
+          value: String(data.details.value || "").slice(0, 200)
+        });
+        break;
+
+      case "DROPDOWN_CHANGE":
+        logEvent("IFRAME_DROPDOWN_CHANGED", {
+          popupId: sourceItem.id,
+          value: String(data.details.value || "").slice(0, 100)
+        });
+        break;
+
+      case "DYNAMIC_CONTENT_UPDATED":
+        logEvent("DYNAMIC_CONTENT_UPDATED", {
+          popupId: sourceItem.id,
+          version: data.details.version
+        }, "success");
+        break;
+
+      case "CUSTOM_TEST_EVENT":
+        logEvent("CUSTOM_IFRAME_EVENT", {
+          popupId: sourceItem.id,
+          message: String(data.details.message || "").slice(0, 200),
+          testId: String(data.details.testId || "").slice(0, 100)
+        });
+        break;
+    }
   });
 
-  document.getElementById('startBtn').addEventListener('click', () => openPopup(1));
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    stack.splice(0).forEach(item => item.element.remove());
+  // ---------------------------------------
+  // Random stress test
+  // ---------------------------------------
+
+  function startStress() {
+
+    if (stressRunning) return;
+
+    stressRunning = true;
+
+    document.getElementById("stressBtn").disabled = true;
+    document.getElementById("stopStressBtn").disabled = false;
+    document.getElementById("startBtn").disabled = true;
+
+    logEvent("STRESS_TEST_STARTED", {
+      maxDepth,
+      interval: stressInterval,
+      mode: stressMode
+    }, "success");
+
+    if (stack.length === 0) {
+      openPopup(1, "stress");
+    }
+
+    stressTimer = setInterval(() => {
+
+      if (!stressRunning) return;
+
+      if (stressMode === "open") {
+
+        if (stack.length < maxDepth) {
+          const top = getTopPopup();
+          openPopup(top ? top.level + 1 : 1, "stress");
+        } else {
+          logEvent("STRESS_TEST_MAX_DEPTH", {
+            depth: stack.length
+          });
+          stopStress();
+        }
+
+      } else if (stressMode === "cycle") {
+
+        if (stack.length < maxDepth) {
+
+          const top = getTopPopup();
+
+          openPopup(top ? top.level + 1 : 1, "stress");
+
+        } else {
+
+          closeTopPopup("stress-cycle");
+
+          if (stack.length === 0) {
+            openPopup(1, "stress-cycle");
+          }
+        }
+      }
+
+    }, stressInterval);
+  }
+
+  function stopStress() {
+
+    if (stressTimer) {
+      clearInterval(stressTimer);
+      stressTimer = null;
+    }
+
+    if (stressRunning) {
+      logEvent("STRESS_TEST_STOPPED", {
+        remainingPopups: stack.length
+      });
+    }
+
+    stressRunning = false;
+
+    document.getElementById("stressBtn").disabled = false;
+    document.getElementById("stopStressBtn").disabled = true;
+
     updateStatus();
+  }
+
+  // ---------------------------------------
+  // Keyboard support
+  // ---------------------------------------
+
+  window.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+      event.preventDefault();
+
+      closeTopPopup("escape-key");
+    }
   });
+
+  // ---------------------------------------
+  // Configuration
+  // ---------------------------------------
+
+  document.getElementById("applyConfigBtn").addEventListener("click", () => {
+
+    const depth = Number(
+      document.getElementById("maxDepth").value
+    );
+
+    const interval = Number(
+      document.getElementById("stressSpeed").value
+    );
+
+    const mode = document.getElementById("stressMode").value;
+
+    if (
+      !Number.isInteger(depth) ||
+      depth < 1 ||
+      depth > 30 ||
+      !Number.isInteger(interval) ||
+      interval < 200 ||
+      interval > 10000
+    ) {
+      logEvent("INVALID_CONFIGURATION", {
+        depth,
+        interval
+      }, "error");
+
+      return;
+    }
+
+    maxDepth = depth;
+    stressInterval = interval;
+    stressMode = mode;
+
+    document.getElementById("maxDepth").value = depth;
+    document.getElementById("stressSpeed").value = interval;
+
+    updateStatus();
+
+    logEvent("CONFIGURATION_UPDATED", {
+      maxDepth,
+      stressInterval,
+      stressMode
+    }, "success");
+  });
+
+  // ---------------------------------------
+  // Export and clear logs
+  // ---------------------------------------
+
+  document.getElementById("clearLogBtn").addEventListener("click", () => {
+
+    eventHistory.length = 0;
+    eventCountEl.textContent = "0";
+
+    logEl.textContent = "Log cleared. Waiting for interactions...";
+    logInitialized = false;
+  });
+
+  document.getElementById("exportLogBtn").addEventListener("click", () => {
+
+    const blob = new Blob(
+      [JSON.stringify(eventHistory, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+
+    anchor.href = url;
+    anchor.download = "nested-iframe-stress-test-log.json";
+
+    anchor.click();
+
+    URL.revokeObjectURL(url);
+
+    logEvent("EVENT_LOG_EXPORTED", {
+      events: eventHistory.length
+    }, "success");
+  });
+
+  // ---------------------------------------
+  // Main controls
+  // ---------------------------------------
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    openPopup(1, "manual");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+  document.getElementById("stressBtn").addEventListener("click", startStress);
+
+  document.getElementById("stopStressBtn").addEventListener("click", stopStress);
+
+  window.addEventListener("resize", () => {
+    logEvent("WINDOW_RESIZED", {
+      width: window.innerWidth,
+      height: window.innerHeight
+    });
+  });
+
+  // ---------------------------------------
+  // Initialization
+  // ---------------------------------------
+
   updateStatus();
+
+  logEvent("PLAYGROUND_INITIALIZED", {
+    version: "2.0",
+    maxDepth,
+    features: [
+      "Nested iframes",
+      "Random stress mode",
+      "Interaction recorder",
+      "Dynamic iframe content",
+      "Popup dragging",
+      "Bring to front",
+      "Escape key support",
+      "Message source validation",
+      "Event export"
+    ]
+  }, "success");
+
 })();
 </script>
+
 </body>
 </html>

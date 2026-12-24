@@ -4,866 +4,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ContextQA Advanced Automation Playground</title>
-
+<title>FoodieExpress - Food Delivery</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5fb;
-  color: #172033;
-}
-
-header {
-  background: #17243b;
-  color: white;
-  padding: 25px;
-}
-
-header h1 { margin: 0 0 8px; }
-header p { margin: 0; color: #bdc9dc; }
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 25px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #e0e6ef;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 5px 20px #1d35570d;
-}
-
-.card h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
-
-button {
-  border: 0;
-  padding: 10px 15px;
-  border-radius: 7px;
-  background: #315bd6;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 4px 2px;
-}
-
-button.secondary {
-  background: #e9eef7;
-  color: #25334d;
-}
-
-button.danger { background: #d94343; }
-
-input, select, textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #ccd5e3;
-  border-radius: 7px;
-  margin: 7px 0 12px;
-  font: inherit;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.result {
-  background: #f0f4fa;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
-  font-size: 13px;
-  min-height: 38px;
-  overflow-wrap: anywhere;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 13px;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #e8edf4;
-}
-
-th { background: #f4f6fa; }
-
-.table-wrap { overflow-x: auto; }
-
-.badge {
-  background: #e2f6ec;
-  color: #16845c;
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.hidden { display: none !important; }
-
-#modal {
-  position: fixed;
-  inset: 0;
-  background: #101b32a8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 15px;
-}
-
-.modal-content {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  width: min(430px,100%);
-}
-
-#toast {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: #17243b;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 9px;
-  display: none;
-  z-index: 200;
-}
-
-#logs {
-  height: 190px;
-  overflow: auto;
-  background: #111c30;
-  color: #a9d4ff;
-  padding: 14px;
-  border-radius: 8px;
-  font: 12px/1.8 monospace;
-  white-space: pre-wrap;
-}
-
-.accordion-content {
-  padding: 12px;
-  background: #f5f7fb;
-  border-radius: 8px;
-  margin-top: 8px;
-}
-
-#dynamicArea {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dynamic-item {
-  background: #edf2ff;
-  border: 1px solid #d7e2ff;
-  padding: 10px;
-  border-radius: 7px;
-}
-
-.tooltip {
-  position: relative;
-}
-
-.tooltip:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 120%;
-  left: 0;
-  background: #17243b;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-#shadowHost {
-  border: 1px dashed #315bd6;
-  padding: 12px;
-  border-radius: 8px;
-}
-
-footer {
-  text-align: center;
-  color: #77849a;
-  padding: 25px;
-  font-size: 12px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
+header{background:#ea580c;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h2{margin:0}
+header button{background:white;color:#ea580c}
+button{border:0;padding:10px 16px;border-radius:7px;background:#ea580c;color:white;cursor:pointer;font-weight:600}
+button:hover{opacity:.85}
+.container{max-width:1200px;margin:auto;padding:25px 18px}
+.hero{background:#ffedd5;padding:35px;border-radius:14px;margin-bottom:25px}
+.hero h1{font-size:34px;margin:0 0 10px}
+.search{width:100%;max-width:500px;padding:13px;border:1px solid #cbd5e1;border-radius:8px;margin-top:15px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:white;color:#334155;border:1px solid #e2e8f0}
+.categories button.active{background:#ea580c;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0000000c}
+.food-image{height:145px;background:#ffedd5;display:flex;align-items:center;justify-content:center;font-size:65px}
+.card-content{padding:15px}
+.card h3{margin:0 0 8px}
+.muted{color:#64748b;font-size:13px}
+.price{font-weight:bold;color:#ea580c;font-size:18px}
+.card button{width:100%;margin-top:12px}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.cart{position:sticky;top:15px}
+.cart-item{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+.cart-item button{padding:5px 9px;margin:2px}
+input,select{padding:11px;border:1px solid #cbd5e1;border-radius:7px;width:100%;margin-top:7px}
+label{display:block;font-size:13px;margin-top:12px;font-weight:bold}
+.total{font-size:22px;font-weight:bold;margin-top:15px}
+.hidden{display:none}
+.badge{background:#dcfce7;color:#166534;padding:4px 8px;border-radius:15px;font-size:12px}
+#message{margin-top:12px;padding:12px;border-radius:7px;display:none}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal-content{background:white;padding:25px;border-radius:12px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.close{background:#64748b}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.cart{position:static}.hero h1{font-size:26px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>ContextQA Automation Playground</h1>
-  <p>Advanced UI testing · Dynamic DOM · Shadow DOM · Forms · Tables · Async operations</p>
+  <h2>🍔 FoodieExpress</h2>
+  <div>
+    <span id="welcome">Welcome, Guest</span>
+    <button onclick="openOrders()">My Orders</button>
+    <button onclick="scrollToCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
 </header>
 
-<main class="container">
+<div class="container">
+  <section class="hero">
+    <h1>Delicious food, delivered fast!</h1>
+    <p>Discover your favourite meals from nearby restaurants.</p>
+    <input class="search" id="search" placeholder="Search food or restaurant..." oninput="renderMenu()">
+  </section>
 
-<div class="grid">
-
-<!-- Dynamic DOM -->
-<section class="card">
-  <h2>1. Dynamic DOM Generator</h2>
-  <p>Add, remove, and update elements dynamically.</p>
-
-  <button id="addElement">Add Element</button>
-  <button class="secondary" id="removeElement">Remove Last</button>
-  <button class="secondary" id="changeElement">Change Last</button>
-
-  <div id="dynamicArea" class="result">
-    Dynamic elements will appear here.
-  </div>
-</section>
-
-<!-- Shadow DOM -->
-<section class="card">
-  <h2>2. Shadow DOM</h2>
-  <p>Interact with elements inside an encapsulated shadow root.</p>
-
-  <div id="shadowHost"></div>
-
-  <div class="result" id="shadowResult">
-    Waiting for Shadow DOM interaction.
-  </div>
-</section>
-
-<!-- Modal -->
-<section class="card">
-  <h2>3. Modal Dialog</h2>
-  <p>Test modal visibility, form interaction, and closing.</p>
-
-  <button id="openModal">Open Modal</button>
-
-  <div id="modalResult" class="result">
-    Modal is closed.
-  </div>
-</section>
-
-<!-- Form -->
-<section class="card">
-  <h2>4. Form Validation</h2>
-
-  <form id="testForm">
-    <label>Full Name</label>
-    <input id="fullName" placeholder="Enter full name" required>
-
-    <label>Email Address</label>
-    <input id="email" type="email" placeholder="Enter email" required>
-
-    <label>Department</label>
-    <select id="department" required>
-      <option value="">Select department</option>
-      <option>Engineering</option>
-      <option>QA</option>
-      <option>DevOps</option>
-      <option>Product</option>
-    </select>
-
-    <label>Comments</label>
-    <textarea id="comments" placeholder="Enter comments"></textarea>
-
-    <button type="submit">Submit Form</button>
-    <button type="reset" class="secondary">Reset</button>
-  </form>
-
-  <div id="formResult" class="result">
-    Form not submitted.
-  </div>
-</section>
-
-<!-- Searchable table -->
-<section class="card" style="grid-column:1/-1">
-  <h2>5. Searchable and Sortable Table</h2>
-
-  <input id="tableSearch" placeholder="Search by name, email, or department...">
-
-  <div class="table-wrap">
-    <table id="userTable">
-      <thead>
-        <tr>
-          <th><button class="secondary" data-sort="id">ID ↕</button></th>
-          <th><button class="secondary" data-sort="name">Name ↕</button></th>
-          <th><button class="secondary" data-sort="email">Email ↕</button></th>
-          <th><button class="secondary" data-sort="department">Department ↕</button></th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
+  <h2>Explore Categories</h2>
+  <div class="categories" id="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Pizza',this)">🍕 Pizza</button>
+    <button onclick="setCategory('Burger',this)">🍔 Burger</button>
+    <button onclick="setCategory('Indian',this)">🍛 Indian</button>
+    <button onclick="setCategory('Dessert',this)">🍰 Dessert</button>
+    <button onclick="setCategory('Drinks',this)">🥤 Drinks</button>
   </div>
 
-  <div class="result" id="tableResult">Showing all records.</div>
-</section>
+  <div class="layout">
+    <section>
+      <h2>Popular Dishes</h2>
+      <div class="grid" id="menu"></div>
+    </section>
 
-<!-- Async -->
-<section class="card">
-  <h2>6. Async Loading</h2>
-  <p>Test waits and asynchronous element availability.</p>
-
-  <button id="asyncButton">Load Data (3 seconds)</button>
-
-  <div id="asyncResult" class="result">
-    Data not loaded.
-  </div>
-</section>
-
-<!-- Accordion -->
-<section class="card">
-  <h2>7. Accordion</h2>
-
-  <button class="secondary accordionBtn" data-target="acc1">
-    Account Information +
-  </button>
-
-  <div id="acc1" class="accordion-content hidden">
-    Account ID: CQA-1001<br>
-    Account Status: Active<br>
-    Role: Administrator
-  </div>
-
-  <button class="secondary accordionBtn" data-target="acc2">
-    System Information +
-  </button>
-
-  <div id="acc2" class="accordion-content hidden">
-    Browser: Chrome<br>
-    Platform: Web<br>
-    Environment: QA
-  </div>
-
-  <button class="secondary accordionBtn" data-target="acc3">
-    Application Details +
-  </button>
-
-  <div id="acc3" class="accordion-content hidden">
-    Application: ContextQA<br>
-    Version: 3.0<br>
-    Build: 2026
-  </div>
-</section>
-
-<!-- Tooltip -->
-<section class="card">
-  <h2>8. Tooltip Interactions</h2>
-
-  <p>Hover over buttons to trigger tooltips.</p>
-
-  <button class="tooltip" data-tooltip="This creates a new record">
-    Create
-  </button>
-
-  <button class="tooltip secondary" data-tooltip="This updates an existing record">
-    Update
-  </button>
-
-  <button class="tooltip danger" data-tooltip="This removes a record">
-    Delete
-  </button>
-</section>
-
-<!-- Checkbox -->
-<section class="card">
-  <h2>9. Checkbox and Radio Controls</h2>
-
-  <label><input type="checkbox" class="permission" value="Read" style="width:auto"> Read</label>
-  <label><input type="checkbox" class="permission" value="Write" style="width:auto"> Write</label>
-  <label><input type="checkbox" class="permission" value="Delete" style="width:auto"> Delete</label>
-
-  <hr>
-
-  <label><input type="radio" name="priority" value="Low" style="width:auto"> Low</label>
-  <label><input type="radio" name="priority" value="Medium" style="width:auto"> Medium</label>
-  <label><input type="radio" name="priority" value="High" style="width:auto"> High</label>
-
-  <button id="checkControls">Get Selected Values</button>
-
-  <div class="result" id="controlResult">No selection.</div>
-</section>
-
-<!-- Nested visibility -->
-<section class="card">
-  <h2>10. Nested Visibility</h2>
-
-  <button id="toggleParent">Toggle Parent Section</button>
-
-  <div id="parentSection" class="result">
-    Parent Section
-
-    <button id="toggleChild" class="secondary">
-      Toggle Child Section
-    </button>
-
-    <div id="childSection" class="accordion-content">
-      Child Section
-
-      <div id="grandChild" class="result">
-        Grandchild Element: CQA-3001
+    <aside class="card cart" id="cartSection">
+      <div class="card-content">
+        <h2>🛒 Your Cart</h2>
+        <div id="cartItems"><p class="muted">Your cart is empty.</p></div>
+        <label>Coupon Code</label>
+        <input id="coupon" placeholder="Try FOOD10">
+        <button onclick="applyCoupon()">Apply Coupon</button>
+        <div id="couponMessage"></div>
+        <hr>
+        <p>Subtotal: <span id="subtotal">₹0</span></p>
+        <p>Delivery: <span id="delivery">₹0</span></p>
+        <p>Discount: <span id="discount">₹0</span></p>
+        <div class="total">Total: <span id="total">₹0</span></div>
+        <button style="width:100%" onclick="checkout()">Proceed to Checkout</button>
+        <div id="cartMessage"></div>
       </div>
-    </div>
+    </aside>
   </div>
-</section>
-
-<!-- Event logs -->
-<section class="card" style="grid-column:1/-1">
-  <h2>11. Automation Event Recorder</h2>
-
-  <button id="clearLogs">Clear Logs</button>
-  <button id="exportLogs" class="secondary">Export Logs</button>
-
-  <div id="logs">Waiting for interactions...</div>
-</section>
-
 </div>
-</main>
 
-<!-- Modal -->
-<div id="modal" class="hidden">
+<div class="modal" id="checkoutModal">
   <div class="modal-content">
-    <h2>Test Modal</h2>
-
-    <p>Modal dialog for automation testing.</p>
-
-    <label>Modal Input</label>
-    <input id="modalInput" placeholder="Enter modal value">
-
-    <button id="saveModal">Save</button>
-    <button id="closeModal" class="secondary">Close</button>
+    <div class="modal-header">
+      <h2>Checkout</h2>
+      <button class="close" onclick="closeModal('checkoutModal')">✕</button>
+    </div>
+    <label>Customer Name</label>
+    <input id="customer" placeholder="Enter your name">
+    <label>Mobile Number</label>
+    <input id="mobile" maxlength="10" placeholder="10-digit mobile number">
+    <label>Delivery Address</label>
+    <textarea id="address" rows="3" placeholder="Enter complete address" style="width:100%;margin-top:7px;padding:10px;border:1px solid #cbd5e1;border-radius:7px"></textarea>
+    <label>Payment Method</label>
+    <select id="payment">
+      <option>Cash on Delivery</option>
+      <option>UPI</option>
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+    </select>
+    <button onclick="placeOrder()" style="width:100%">Place Order</button>
+    <div id="checkoutMessage"></div>
   </div>
 </div>
 
-<div id="toast"></div>
+<div class="modal" id="ordersModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>My Orders</h2>
+      <button class="close" onclick="closeModal('ordersModal')">✕</button>
+    </div>
+    <div id="orderHistory"></div>
+  </div>
+</div>
 
-<footer>
-  ContextQA Automation Playground · Version 3.0
-</footer>
+<footer>© 2026 FoodieExpress | Demo Food Delivery Application</footer>
 
 <script>
-(() => {
-"use strict";
-
-// Event recorder
-const logs = [];
-
-function log(action, details = {}) {
-  const entry = {
-    time: new Date().toISOString(),
-    action,
-    details
-  };
-
-  logs.push(entry);
-
-  const area = document.getElementById("logs");
-
-  if (logs.length === 1) area.textContent = "";
-
-  const line = document.createElement("div");
-  line.textContent =
-    `[${new Date().toLocaleTimeString()}] ${action} ` +
-    JSON.stringify(details);
-
-  area.appendChild(line);
-  area.scrollTop = area.scrollHeight;
-}
-
-// Toast notification
-function toast(message) {
-  const el = document.getElementById("toast");
-
-  el.textContent = message;
-  el.style.display = "block";
-
-  setTimeout(() => {
-    el.style.display = "none";
-  }, 2500);
-}
-
-// 1. Dynamic DOM
-let dynamicCounter = 0;
-
-document.getElementById("addElement").onclick = () => {
-  dynamicCounter++;
-
-  const item = document.createElement("div");
-  item.className = "dynamic-item";
-  item.dataset.id = dynamicCounter;
-  item.textContent = "Dynamic Item " + dynamicCounter;
-
-  document.getElementById("dynamicArea").appendChild(item);
-
-  log("DYNAMIC_ELEMENT_ADDED", {
-    id: dynamicCounter
-  });
-};
-
-document.getElementById("removeElement").onclick = () => {
-  const area = document.getElementById("dynamicArea");
-
-  if (area.lastElementChild) {
-    const id = area.lastElementChild.dataset.id;
-    area.lastElementChild.remove();
-
-    log("DYNAMIC_ELEMENT_REMOVED", { id });
-  }
-};
-
-document.getElementById("changeElement").onclick = () => {
-  const items = document.querySelectorAll(".dynamic-item");
-  const last = items[items.length - 1];
-
-  if (!last) return;
-
-  last.textContent = "UPDATED ITEM " + Date.now();
-  last.dataset.updated = "true";
-
-  log("DYNAMIC_ELEMENT_UPDATED", {
-    id: last.dataset.id
-  });
-};
-
-// 2. Shadow DOM
-const shadowHost = document.getElementById("shadowHost");
-const shadowRoot = shadowHost.attachShadow({ mode: "open" });
-
-shadowRoot.innerHTML = `
-<style>
-  .inside {
-    padding: 12px;
-    background: #eef2ff;
-    border-radius: 8px;
-  }
-  button {
-    background: #315bd6;
-    color: white;
-    border: 0;
-    padding: 9px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  input {
-    padding: 8px;
-    margin-top: 10px;
-    width: 90%;
-  }
-</style>
-
-<div class="inside">
-  <strong>Shadow DOM Component</strong>
-  <p id="shadowText">Original Shadow DOM content</p>
-  <input id="shadowInput" placeholder="Enter Shadow DOM value">
-  <br><br>
-  <button id="shadowButton">Update Shadow DOM</button>
-</div>
-`;
-
-shadowRoot.getElementById("shadowButton").onclick = () => {
-  const value = shadowRoot.getElementById("shadowInput").value;
-
-  shadowRoot.getElementById("shadowText").textContent =
-    value || "Shadow DOM updated successfully";
-
-  document.getElementById("shadowResult").textContent =
-    "Updated: " + (value || "Default value");
-
-  log("SHADOW_DOM_UPDATED", { value });
-};
-
-// 3. Modal
-const modal = document.getElementById("modal");
-
-document.getElementById("openModal").onclick = () => {
-  modal.classList.remove("hidden");
-
-  document.getElementById("modalResult").textContent =
-    "Modal is open.";
-
-  log("MODAL_OPENED");
-};
-
-document.getElementById("closeModal").onclick = () => {
-  modal.classList.add("hidden");
-
-  log("MODAL_CLOSED");
-};
-
-document.getElementById("saveModal").onclick = () => {
-  const value = document.getElementById("modalInput").value;
-
-  document.getElementById("modalResult").textContent =
-    "Saved: " + value;
-
-  modal.classList.add("hidden");
-
-  log("MODAL_SAVED", { value });
-};
-
-// 4. Form validation
-document.getElementById("testForm").onsubmit = event => {
-  event.preventDefault();
-
-  const data = {
-    name: document.getElementById("fullName").value,
-    email: document.getElementById("email").value,
-    department: document.getElementById("department").value,
-    comments: document.getElementById("comments").value
-  };
-
-  document.getElementById("formResult").textContent =
-    "Successfully submitted: " + JSON.stringify(data);
-
-  log("FORM_SUBMITTED", data);
-};
-
-document.getElementById("testForm").onreset = () => {
-  log("FORM_RESET");
-};
-
-// 5. Table
-let users = [
-  {id:101,name:"John Smith",email:"john@example.com",department:"Engineering",status:"Active"},
-  {id:102,name:"Sarah Wilson",email:"sarah@example.com",department:"QA",status:"Active"},
-  {id:103,name:"David Brown",email:"david@example.com",department:"DevOps",status:"Inactive"},
-  {id:104,name:"Emma Davis",email:"emma@example.com",department:"Product",status:"Active"},
-  {id:105,name:"Michael Lee",email:"michael@example.com",department:"QA",status:"Active"},
-  {id:106,name:"Sophia Taylor",email:"sophia@example.com",department:"Engineering",status:"Inactive"}
+const foods=[
+{id:1,name:"Margherita Pizza",restaurant:"Pizza House",category:"Pizza",price:249,emoji:"🍕",rating:4.5},
+{id:2,name:"Farmhouse Pizza",restaurant:"Italian Kitchen",category:"Pizza",price:349,emoji:"🍕",rating:4.7},
+{id:3,name:"Cheese Burger",restaurant:"Burger Point",category:"Burger",price:179,emoji:"🍔",rating:4.3},
+{id:4,name:"Double Patty Burger",restaurant:"Burger Point",category:"Burger",price:229,emoji:"🍔",rating:4.6},
+{id:5,name:"Paneer Butter Masala",restaurant:"Punjabi Tadka",category:"Indian",price:280,emoji:"🍛",rating:4.8},
+{id:6,name:"Veg Biryani",restaurant:"Royal Kitchen",category:"Indian",price:199,emoji:"🍚",rating:4.4},
+{id:7,name:"Chocolate Cake",restaurant:"Sweet Corner",category:"Dessert",price:149,emoji:"🍰",rating:4.6},
+{id:8,name:"Ice Cream Sundae",restaurant:"Sweet Corner",category:"Dessert",price:99,emoji:"🍨",rating:4.5},
+{id:9,name:"Cold Coffee",restaurant:"Cafe Delight",category:"Drinks",price:120,emoji:"🥤",rating:4.2},
+{id:10,name:"Fresh Orange Juice",restaurant:"Juice Bar",category:"Drinks",price:90,emoji:"🍊",rating:4.3}
 ];
 
-let sortKey = "";
-let sortAsc = true;
+let cart=[];
+let orders=[];
+let activeCategory="All";
+let discountPercent=0;
 
-function renderTable() {
-  const query = document.getElementById("tableSearch").value.toLowerCase();
-
-  let filtered = users.filter(user =>
-    Object.values(user).some(value =>
-      String(value).toLowerCase().includes(query)
-    )
-  );
-
-  if (sortKey) {
-    filtered.sort((a, b) => {
-      const x = a[sortKey];
-      const y = b[sortKey];
-
-      return (typeof x === "number"
-        ? x - y
-        : String(x).localeCompare(String(y))) * (sortAsc ? 1 : -1);
-    });
-  }
-
-  const body = document.getElementById("tableBody");
-  body.replaceChildren();
-
-  filtered.forEach(user => {
-    const tr = document.createElement("tr");
-
-    [user.id,user.name,user.email,user.department].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-
-    const status = document.createElement("td");
-    status.textContent = user.status;
-    status.innerHTML = `<span class="badge">${user.status}</span>`;
-    tr.appendChild(status);
-
-    const action = document.createElement("td");
-    const button = document.createElement("button");
-    button.className = "secondary";
-    button.textContent = "View";
-    button.onclick = () => {
-      log("TABLE_RECORD_VIEWED", user);
-      toast("Selected " + user.name);
-    };
-
-    action.appendChild(button);
-    tr.appendChild(action);
-    body.appendChild(tr);
-  });
-
-  document.getElementById("tableResult").textContent =
-    `Showing ${filtered.length} of ${users.length} records.`;
+function setCategory(category,button){
+ activeCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderMenu();
 }
 
-document.getElementById("tableSearch").addEventListener("input", () => {
-  renderTable();
+function renderMenu(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=foods.filter(f=>
+  (activeCategory==="All"||f.category===activeCategory)&&
+  (f.name.toLowerCase().includes(q)||f.restaurant.toLowerCase().includes(q))
+ );
+ const menu=document.getElementById("menu");
+ menu.innerHTML="";
+ if(!filtered.length){
+  menu.innerHTML="<p>No dishes found.</p>";
+  return;
+ }
+ filtered.forEach(f=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerHTML=`
+   <div class="food-image">${f.emoji}</div>
+   <div class="card-content">
+    <h3>${f.name}</h3>
+    <p class="muted">${f.restaurant}</p>
+    <p>⭐ ${f.rating} <span class="muted">| ${f.category}</span></p>
+    <div class="price">₹${f.price}</div>
+    <button onclick="addToCart(${f.id})">Add to Cart</button>
+   </div>`;
+  menu.appendChild(div);
+ });
+}
 
-  log("TABLE_SEARCH", {
-    query: document.getElementById("tableSearch").value
+function addToCart(id){
+ const food=foods.find(f=>f.id===id);
+ const existing=cart.find(c=>c.id===id);
+ if(existing)existing.qty++;
+ else cart.push({...food,qty:1});
+ renderCart();
+}
+
+function changeQty(id,change){
+ const item=cart.find(c=>c.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(c=>c.id!==id);
+ renderCart();
+}
+
+function calculate(){
+ const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const delivery=subtotal===0?0:40;
+ const discount=Math.round(subtotal*discountPercent/100);
+ return {subtotal,delivery,discount,total:subtotal+delivery-discount};
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ if(!cart.length)box.innerHTML="<p class='muted'>Your cart is empty.</p>";
+ cart.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="cart-item";
+  const info=document.createElement("div");
+  info.textContent=item.emoji+" "+item.name+" — ₹"+item.price;
+  const controls=document.createElement("div");
+  const minus=document.createElement("button");
+  minus.textContent="−";
+  minus.onclick=()=>changeQty(item.id,-1);
+  const qty=document.createElement("span");
+  qty.textContent=" "+item.qty+" ";
+  const plus=document.createElement("button");
+  plus.textContent="+";
+  plus.onclick=()=>changeQty(item.id,1);
+  controls.append(minus,qty,plus);
+  div.append(info,controls);
+  box.appendChild(div);
+ });
+ const t=calculate();
+ document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+ document.getElementById("subtotal").textContent="₹"+t.subtotal;
+ document.getElementById("delivery").textContent="₹"+t.delivery;
+ document.getElementById("discount").textContent="₹"+t.discount;
+ document.getElementById("total").textContent="₹"+t.total;
+}
+
+function applyCoupon(){
+ const code=document.getElementById("coupon").value.trim().toUpperCase();
+ if(code==="FOOD10"){
+  discountPercent=10;
+  showMessage("couponMessage","10% discount applied!");
+ }else{
+  discountPercent=0;
+  showMessage("couponMessage","Invalid coupon code.",true);
+ }
+ renderCart();
+}
+
+function checkout(){
+ if(!cart.length){
+  showMessage("cartMessage","Please add items to your cart first.",true);
+  return;
+ }
+ document.getElementById("checkoutModal").style.display="flex";
+}
+
+function placeOrder(){
+ const name=document.getElementById("customer").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const payment=document.getElementById("payment").value;
+
+ if(!name||!mobile||!address){
+  showMessage("checkoutMessage","Please fill in all required fields.",true);
+  return;
+ }
+ if(!/^\d{10}$/.test(mobile)){
+  showMessage("checkoutMessage","Enter a valid 10-digit mobile number.",true);
+  return;
+ }
+
+ const totals=calculate();
+ const order={
+  id:"FE"+Date.now().toString().slice(-7),
+  name,items:cart.map(i=>({...i})),
+  total:totals.total,
+  payment,
+  date:new Date().toLocaleString(),
+  status:"Order Placed"
+ };
+ orders.unshift(order);
+ cart=[];
+ discountPercent=0;
+ document.getElementById("coupon").value="";
+ renderCart();
+ closeModal("checkoutModal");
+ showMessage("cartMessage","Order placed successfully! Order ID: "+order.id);
+}
+
+function openOrders(){
+ const box=document.getElementById("orderHistory");
+ box.innerHTML="";
+ if(!orders.length){
+  box.innerHTML="<p>No orders placed yet.</p>";
+ }else{
+  orders.forEach(o=>{
+   const div=document.createElement("div");
+   div.className="card";
+   const title=document.createElement("h3");
+   title.textContent="Order "+o.id;
+   const detail=document.createElement("p");
+   detail.textContent=o.date+" | ₹"+o.total+" | "+o.payment;
+   const status=document.createElement("span");
+   status.className="badge";
+   status.textContent=o.status;
+   const update=document.createElement("button");
+   update.textContent="Update Status";
+   update.onclick=()=>{
+    const states=["Order Placed","Preparing","Out for Delivery","Delivered"];
+    o.status=states[(states.indexOf(o.status)+1)%states.length];
+    status.textContent=o.status;
+   };
+   div.append(title,detail,status,document.createElement("br"),update);
+   box.appendChild(div);
   });
-});
+ }
+ document.getElementById("ordersModal").style.display="flex";
+}
 
-document.querySelectorAll("[data-sort]").forEach(button => {
-  button.onclick = () => {
-    const key = button.dataset.sort;
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
 
-    sortAsc = sortKey === key ? !sortAsc : true;
-    sortKey = key;
+function scrollToCart(){
+ document.getElementById("cartSection").scrollIntoView({behavior:"smooth"});
+}
 
-    renderTable();
+function showMessage(id,text,error=false){
+ const el=document.getElementById(id);
+ el.style.display="block";
+ el.style.background=error?"#fee2e2":"#dcfce7";
+ el.style.padding="10px";
+ el.textContent=text;
+}
 
-    log("TABLE_SORTED", { key, ascending: sortAsc });
-  };
-});
-
-renderTable();
-
-// 6. Async loading
-let asyncCounter = 0;
-
-document.getElementById("asyncButton").onclick = () => {
-  const result = document.getElementById("asyncResult");
-
-  asyncCounter++;
-
-  result.textContent = "Loading...";
-
-  log("ASYNC_LOADING_STARTED", { request: asyncCounter });
-
-  setTimeout(() => {
-    result.textContent =
-      "Data loaded successfully! Request ID: " + asyncCounter;
-
-    log("ASYNC_LOADING_COMPLETED", {
-      request: asyncCounter
-    });
-
-  }, 3000);
-};
-
-// 7. Accordion
-document.querySelectorAll(".accordionBtn").forEach(button => {
-  button.onclick = () => {
-    const content = document.getElementById(button.dataset.target);
-
-    content.classList.toggle("hidden");
-
-    log("ACCORDION_TOGGLED", {
-      id: button.dataset.target,
-      visible: !content.classList.contains("hidden")
-    });
-  };
-});
-
-// 8. Tooltip
-document.querySelectorAll(".tooltip").forEach(button => {
-  button.addEventListener("click", () => {
-    log("TOOLTIP_BUTTON_CLICKED", {
-      button: button.textContent.trim()
-    });
-  });
-});
-
-// 9. Checkbox and radio
-document.getElementById("checkControls").onclick = () => {
-  const permissions = [
-    ...document.querySelectorAll(".permission:checked")
-  ].map(item => item.value);
-
-  const priority = document.querySelector(
-    'input[name="priority"]:checked'
-  );
-
-  const data = {
-    permissions,
-    priority: priority ? priority.value : "Not selected"
-  };
-
-  document.getElementById("controlResult").textContent =
-    JSON.stringify(data);
-
-  log("CONTROLS_SELECTED", data);
-};
-
-// 10. Nested visibility
-document.getElementById("toggleParent").onclick = () => {
-  const section = document.getElementById("parentSection");
-
-  section.classList.toggle("hidden");
-
-  log("PARENT_VISIBILITY_CHANGED", {
-    visible: !section.classList.contains("hidden")
-  });
-};
-
-document.getElementById("toggleChild").onclick = event => {
-  event.stopPropagation();
-
-  const child = document.getElementById("childSection");
-
-  child.classList.toggle("hidden");
-
-  log("CHILD_VISIBILITY_CHANGED", {
-    visible: !child.classList.contains("hidden")
-  });
-};
-
-// 11. Logs
-document.getElementById("clearLogs").onclick = () => {
-  logs.length = 0;
-  document.getElementById("logs").textContent = "Logs cleared.";
-
-  log("LOGS_CLEARED");
-};
-
-document.getElementById("exportLogs").onclick = () => {
-  const blob = new Blob(
-    [JSON.stringify(logs, null, 2)],
-    {type: "application/json"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-
-  anchor.href = url;
-  anchor.download = "contextqa-automation-logs.json";
-  anchor.click();
-
-  URL.revokeObjectURL(url);
-
-  log("LOGS_EXPORTED", { count: logs.length });
-};
-
-// Keyboard interaction
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-    modal.classList.add("hidden");
-    log("MODAL_CLOSED_BY_ESCAPE");
-  }
-});
-
-log("PLAYGROUND_INITIALIZED", {
-  version: "3.0",
-  modules: 11
-});
-
-})();
+renderMenu();
+renderCart();
 </script>
-
 </body>
 </html>

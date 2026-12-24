@@ -3,867 +3,387 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ContextQA Advanced Automation Playground</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarePlus Hospital Management</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5fb;
-  color: #172033;
-}
-
-header {
-  background: #17243b;
-  color: white;
-  padding: 25px;
-}
-
-header h1 { margin: 0 0 8px; }
-header p { margin: 0; color: #bdc9dc; }
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 25px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #e0e6ef;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 5px 20px #1d35570d;
-}
-
-.card h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
-
-button {
-  border: 0;
-  padding: 10px 15px;
-  border-radius: 7px;
-  background: #315bd6;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 4px 2px;
-}
-
-button.secondary {
-  background: #e9eef7;
-  color: #25334d;
-}
-
-button.danger { background: #d94343; }
-
-input, select, textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #ccd5e3;
-  border-radius: 7px;
-  margin: 7px 0 12px;
-  font: inherit;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.result {
-  background: #f0f4fa;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
-  font-size: 13px;
-  min-height: 38px;
-  overflow-wrap: anywhere;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 13px;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #e8edf4;
-}
-
-th { background: #f4f6fa; }
-
-.table-wrap { overflow-x: auto; }
-
-.badge {
-  background: #e2f6ec;
-  color: #16845c;
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.hidden { display: none !important; }
-
-#modal {
-  position: fixed;
-  inset: 0;
-  background: #101b32a8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 15px;
-}
-
-.modal-content {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  width: min(430px,100%);
-}
-
-#toast {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: #17243b;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 9px;
-  display: none;
-  z-index: 200;
-}
-
-#logs {
-  height: 190px;
-  overflow: auto;
-  background: #111c30;
-  color: #a9d4ff;
-  padding: 14px;
-  border-radius: 8px;
-  font: 12px/1.8 monospace;
-  white-space: pre-wrap;
-}
-
-.accordion-content {
-  padding: 12px;
-  background: #f5f7fb;
-  border-radius: 8px;
-  margin-top: 8px;
-}
-
-#dynamicArea {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dynamic-item {
-  background: #edf2ff;
-  border: 1px solid #d7e2ff;
-  padding: 10px;
-  border-radius: 7px;
-}
-
-.tooltip {
-  position: relative;
-}
-
-.tooltip:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 120%;
-  left: 0;
-  background: #17243b;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-#shadowHost {
-  border: 1px dashed #315bd6;
-  padding: 12px;
-  border-radius: 8px;
-}
-
-footer {
-  text-align: center;
-  color: #77849a;
-  padding: 25px;
-  font-size: 12px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#0f766e;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+nav{background:white;padding:12px 25px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 2px 6px #0001}
+nav button{margin:0;background:#e2e8f0;color:#334155}
+nav button.active,button{background:#0f766e;color:white}
+.container{max-width:1150px;margin:25px auto;padding:0 16px}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0000000a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.stat{font-size:28px;font-weight:bold;color:#0f766e;margin-top:8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;margin-top:6px}
+label{display:block;font-size:13px;font-weight:bold;margin-top:12px}
+button{border:0;padding:10px 15px;border-radius:7px;cursor:pointer;margin-top:12px}
+button:hover{opacity:.85}
+.secondary{background:#64748b}
+.danger{background:#dc2626}
+table{width:100%;border-collapse:collapse;margin-top:14px;min-width:650px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#f8fafc}
+.table-wrap{overflow-x:auto}
+.badge{padding:5px 9px;border-radius:15px;background:#dcfce7;color:#166534;font-size:12px}
+.hidden{display:none}
+#message{padding:12px;margin-top:12px;border-radius:7px;display:none}
+.section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>ContextQA Automation Playground</h1>
-  <p>Advanced UI testing · Dynamic DOM · Shadow DOM · Forms · Tables · Async operations</p>
+  <h2>🏥 CarePlus Hospital</h2>
+  <span>Admin Dashboard | <span id="clock"></span></span>
 </header>
 
-<main class="container">
+<nav>
+  <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+  <button onclick="showTab('patients',this)">Patients</button>
+  <button onclick="showTab('appointments',this)">Appointments</button>
+  <button onclick="showTab('doctors',this)">Doctors</button>
+  <button onclick="showTab('billing',this)">Billing</button>
+</nav>
 
-<div class="grid">
+<div class="container">
 
-<!-- Dynamic DOM -->
-<section class="card">
-  <h2>1. Dynamic DOM Generator</h2>
-  <p>Add, remove, and update elements dynamically.</p>
-
-  <button id="addElement">Add Element</button>
-  <button class="secondary" id="removeElement">Remove Last</button>
-  <button class="secondary" id="changeElement">Change Last</button>
-
-  <div id="dynamicArea" class="result">
-    Dynamic elements will appear here.
+<section id="dashboard">
+  <h2>Hospital Overview</h2>
+  <div class="grid">
+    <div class="card"><small>Total Patients</small><div class="stat" id="patientCount">0</div></div>
+    <div class="card"><small>Appointments</small><div class="stat" id="appointmentCount">0</div></div>
+    <div class="card"><small>Available Doctors</small><div class="stat">8</div></div>
+    <div class="card"><small>Revenue</small><div class="stat" id="revenue">₹0</div></div>
+  </div>
+  <div class="card">
+    <h3>Recent Activity</h3>
+    <div id="activity">Welcome to CarePlus Hospital Management System.</div>
   </div>
 </section>
 
-<!-- Shadow DOM -->
-<section class="card">
-  <h2>2. Shadow DOM</h2>
-  <p>Interact with elements inside an encapsulated shadow root.</p>
-
-  <div id="shadowHost"></div>
-
-  <div class="result" id="shadowResult">
-    Waiting for Shadow DOM interaction.
+<section id="patients" class="hidden">
+  <div class="section-title">
+    <h2>Patient Management</h2>
+    <button onclick="resetPatientForm()">+ New Patient</button>
   </div>
-</section>
-
-<!-- Modal -->
-<section class="card">
-  <h2>3. Modal Dialog</h2>
-  <p>Test modal visibility, form interaction, and closing.</p>
-
-  <button id="openModal">Open Modal</button>
-
-  <div id="modalResult" class="result">
-    Modal is closed.
-  </div>
-</section>
-
-<!-- Form -->
-<section class="card">
-  <h2>4. Form Validation</h2>
-
-  <form id="testForm">
-    <label>Full Name</label>
-    <input id="fullName" placeholder="Enter full name" required>
-
-    <label>Email Address</label>
-    <input id="email" type="email" placeholder="Enter email" required>
-
-    <label>Department</label>
-    <select id="department" required>
-      <option value="">Select department</option>
-      <option>Engineering</option>
-      <option>QA</option>
-      <option>DevOps</option>
-      <option>Product</option>
-    </select>
-
-    <label>Comments</label>
-    <textarea id="comments" placeholder="Enter comments"></textarea>
-
-    <button type="submit">Submit Form</button>
-    <button type="reset" class="secondary">Reset</button>
-  </form>
-
-  <div id="formResult" class="result">
-    Form not submitted.
-  </div>
-</section>
-
-<!-- Searchable table -->
-<section class="card" style="grid-column:1/-1">
-  <h2>5. Searchable and Sortable Table</h2>
-
-  <input id="tableSearch" placeholder="Search by name, email, or department...">
-
-  <div class="table-wrap">
-    <table id="userTable">
-      <thead>
-        <tr>
-          <th><button class="secondary" data-sort="id">ID ↕</button></th>
-          <th><button class="secondary" data-sort="name">Name ↕</button></th>
-          <th><button class="secondary" data-sort="email">Email ↕</button></th>
-          <th><button class="secondary" data-sort="department">Department ↕</button></th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
-  </div>
-
-  <div class="result" id="tableResult">Showing all records.</div>
-</section>
-
-<!-- Async -->
-<section class="card">
-  <h2>6. Async Loading</h2>
-  <p>Test waits and asynchronous element availability.</p>
-
-  <button id="asyncButton">Load Data (3 seconds)</button>
-
-  <div id="asyncResult" class="result">
-    Data not loaded.
-  </div>
-</section>
-
-<!-- Accordion -->
-<section class="card">
-  <h2>7. Accordion</h2>
-
-  <button class="secondary accordionBtn" data-target="acc1">
-    Account Information +
-  </button>
-
-  <div id="acc1" class="accordion-content hidden">
-    Account ID: CQA-1001<br>
-    Account Status: Active<br>
-    Role: Administrator
-  </div>
-
-  <button class="secondary accordionBtn" data-target="acc2">
-    System Information +
-  </button>
-
-  <div id="acc2" class="accordion-content hidden">
-    Browser: Chrome<br>
-    Platform: Web<br>
-    Environment: QA
-  </div>
-
-  <button class="secondary accordionBtn" data-target="acc3">
-    Application Details +
-  </button>
-
-  <div id="acc3" class="accordion-content hidden">
-    Application: ContextQA<br>
-    Version: 3.0<br>
-    Build: 2026
-  </div>
-</section>
-
-<!-- Tooltip -->
-<section class="card">
-  <h2>8. Tooltip Interactions</h2>
-
-  <p>Hover over buttons to trigger tooltips.</p>
-
-  <button class="tooltip" data-tooltip="This creates a new record">
-    Create
-  </button>
-
-  <button class="tooltip secondary" data-tooltip="This updates an existing record">
-    Update
-  </button>
-
-  <button class="tooltip danger" data-tooltip="This removes a record">
-    Delete
-  </button>
-</section>
-
-<!-- Checkbox -->
-<section class="card">
-  <h2>9. Checkbox and Radio Controls</h2>
-
-  <label><input type="checkbox" class="permission" value="Read" style="width:auto"> Read</label>
-  <label><input type="checkbox" class="permission" value="Write" style="width:auto"> Write</label>
-  <label><input type="checkbox" class="permission" value="Delete" style="width:auto"> Delete</label>
-
-  <hr>
-
-  <label><input type="radio" name="priority" value="Low" style="width:auto"> Low</label>
-  <label><input type="radio" name="priority" value="Medium" style="width:auto"> Medium</label>
-  <label><input type="radio" name="priority" value="High" style="width:auto"> High</label>
-
-  <button id="checkControls">Get Selected Values</button>
-
-  <div class="result" id="controlResult">No selection.</div>
-</section>
-
-<!-- Nested visibility -->
-<section class="card">
-  <h2>10. Nested Visibility</h2>
-
-  <button id="toggleParent">Toggle Parent Section</button>
-
-  <div id="parentSection" class="result">
-    Parent Section
-
-    <button id="toggleChild" class="secondary">
-      Toggle Child Section
-    </button>
-
-    <div id="childSection" class="accordion-content">
-      Child Section
-
-      <div id="grandChild" class="result">
-        Grandchild Element: CQA-3001
-      </div>
+  <div class="card">
+    <h3>Register Patient</h3>
+    <input type="hidden" id="editPatientId">
+    <div class="grid">
+      <div><label>Full Name</label><input id="pname" placeholder="Patient name"></div>
+      <div><label>Age</label><input id="page" type="number" placeholder="Age"></div>
+      <div><label>Gender</label><select id="pgender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div><label>Phone Number</label><input id="pphone" maxlength="10" placeholder="10 digit mobile"></div>
     </div>
+    <label>Medical Condition</label>
+    <input id="condition" placeholder="e.g. Fever, Diabetes">
+    <button onclick="savePatient()">Save Patient</button>
+    <div id="patientMessage"></div>
+  </div>
+  <div class="card">
+    <h3>Patient Records</h3>
+    <input id="patientSearch" placeholder="Search by patient name or phone..." oninput="renderPatients()">
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Condition</th><th>Actions</th></tr></thead>
+      <tbody id="patientRows"></tbody>
+    </table></div>
   </div>
 </section>
 
-<!-- Event logs -->
-<section class="card" style="grid-column:1/-1">
-  <h2>11. Automation Event Recorder</h2>
+<section id="appointments" class="hidden">
+  <h2>Appointment Management</h2>
+  <div class="card">
+    <h3>Book Appointment</h3>
+    <div class="grid">
+      <div><label>Patient</label><select id="apPatient"></select></div>
+      <div><label>Doctor</label><select id="apDoctor">
+        <option>Dr. Rahul Shah - Cardiology</option>
+        <option>Dr. Priya Patel - Dermatology</option>
+        <option>Dr. Amit Mehta - Orthopedics</option>
+        <option>Dr. Neha Joshi - Pediatrics</option>
+      </select></div>
+      <div><label>Date</label><input id="apDate" type="date"></div>
+      <div><label>Time</label><input id="apTime" type="time"></div>
+    </div>
+    <label>Reason for Visit</label>
+    <textarea id="apReason" rows="2" placeholder="Describe the reason"></textarea>
+    <button onclick="bookAppointment()">Book Appointment</button>
+    <div id="appointmentMessage"></div>
+  </div>
+  <div class="card">
+    <h3>Appointment List</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="appointmentRows"></tbody>
+    </table></div>
+  </div>
+</section>
 
-  <button id="clearLogs">Clear Logs</button>
-  <button id="exportLogs" class="secondary">Export Logs</button>
+<section id="doctors" class="hidden">
+  <h2>Doctor Directory</h2>
+  <div class="grid" id="doctorCards"></div>
+</section>
 
-  <div id="logs">Waiting for interactions...</div>
+<section id="billing" class="hidden">
+  <h2>Patient Billing</h2>
+  <div class="card">
+    <h3>Create Bill</h3>
+    <label>Patient</label>
+    <select id="billPatient"></select>
+    <label>Service</label>
+    <select id="service" onchange="calculateBill()">
+      <option value="500">General Consultation - ₹500</option>
+      <option value="1000">Specialist Consultation - ₹1,000</option>
+      <option value="1500">Blood Test Package - ₹1,500</option>
+      <option value="2500">X-Ray and Scan - ₹2,500</option>
+      <option value="5000">Emergency Service - ₹5,000</option>
+    </select>
+    <label>Discount (%)</label>
+    <input id="discount" type="number" value="0" min="0" max="100" oninput="calculateBill()">
+    <h3>Total: <span id="billTotal">₹500</span></h3>
+    <button onclick="createBill()">Generate Bill</button>
+    <div id="billMessage"></div>
+  </div>
+  <div class="card">
+    <h3>Billing History</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Bill ID</th><th>Patient</th><th>Service</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody id="billRows"></tbody>
+    </table></div>
+  </div>
 </section>
 
 </div>
-</main>
-
-<!-- Modal -->
-<div id="modal" class="hidden">
-  <div class="modal-content">
-    <h2>Test Modal</h2>
-
-    <p>Modal dialog for automation testing.</p>
-
-    <label>Modal Input</label>
-    <input id="modalInput" placeholder="Enter modal value">
-
-    <button id="saveModal">Save</button>
-    <button id="closeModal" class="secondary">Close</button>
-  </div>
-</div>
-
-<div id="toast"></div>
-
-<footer>
-  ContextQA Automation Playground · Version 3.0
-</footer>
 
 <script>
-(() => {
-"use strict";
-
-// Event recorder
-const logs = [];
-
-function log(action, details = {}) {
-  const entry = {
-    time: new Date().toISOString(),
-    action,
-    details
-  };
-
-  logs.push(entry);
-
-  const area = document.getElementById("logs");
-
-  if (logs.length === 1) area.textContent = "";
-
-  const line = document.createElement("div");
-  line.textContent =
-    `[${new Date().toLocaleTimeString()}] ${action} ` +
-    JSON.stringify(details);
-
-  area.appendChild(line);
-  area.scrollTop = area.scrollHeight;
-}
-
-// Toast notification
-function toast(message) {
-  const el = document.getElementById("toast");
-
-  el.textContent = message;
-  el.style.display = "block";
-
-  setTimeout(() => {
-    el.style.display = "none";
-  }, 2500);
-}
-
-// 1. Dynamic DOM
-let dynamicCounter = 0;
-
-document.getElementById("addElement").onclick = () => {
-  dynamicCounter++;
-
-  const item = document.createElement("div");
-  item.className = "dynamic-item";
-  item.dataset.id = dynamicCounter;
-  item.textContent = "Dynamic Item " + dynamicCounter;
-
-  document.getElementById("dynamicArea").appendChild(item);
-
-  log("DYNAMIC_ELEMENT_ADDED", {
-    id: dynamicCounter
-  });
-};
-
-document.getElementById("removeElement").onclick = () => {
-  const area = document.getElementById("dynamicArea");
-
-  if (area.lastElementChild) {
-    const id = area.lastElementChild.dataset.id;
-    area.lastElementChild.remove();
-
-    log("DYNAMIC_ELEMENT_REMOVED", { id });
-  }
-};
-
-document.getElementById("changeElement").onclick = () => {
-  const items = document.querySelectorAll(".dynamic-item");
-  const last = items[items.length - 1];
-
-  if (!last) return;
-
-  last.textContent = "UPDATED ITEM " + Date.now();
-  last.dataset.updated = "true";
-
-  log("DYNAMIC_ELEMENT_UPDATED", {
-    id: last.dataset.id
-  });
-};
-
-// 2. Shadow DOM
-const shadowHost = document.getElementById("shadowHost");
-const shadowRoot = shadowHost.attachShadow({ mode: "open" });
-
-shadowRoot.innerHTML = `
-<style>
-  .inside {
-    padding: 12px;
-    background: #eef2ff;
-    border-radius: 8px;
-  }
-  button {
-    background: #315bd6;
-    color: white;
-    border: 0;
-    padding: 9px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  input {
-    padding: 8px;
-    margin-top: 10px;
-    width: 90%;
-  }
-</style>
-
-<div class="inside">
-  <strong>Shadow DOM Component</strong>
-  <p id="shadowText">Original Shadow DOM content</p>
-  <input id="shadowInput" placeholder="Enter Shadow DOM value">
-  <br><br>
-  <button id="shadowButton">Update Shadow DOM</button>
-</div>
-`;
-
-shadowRoot.getElementById("shadowButton").onclick = () => {
-  const value = shadowRoot.getElementById("shadowInput").value;
-
-  shadowRoot.getElementById("shadowText").textContent =
-    value || "Shadow DOM updated successfully";
-
-  document.getElementById("shadowResult").textContent =
-    "Updated: " + (value || "Default value");
-
-  log("SHADOW_DOM_UPDATED", { value });
-};
-
-// 3. Modal
-const modal = document.getElementById("modal");
-
-document.getElementById("openModal").onclick = () => {
-  modal.classList.remove("hidden");
-
-  document.getElementById("modalResult").textContent =
-    "Modal is open.";
-
-  log("MODAL_OPENED");
-};
-
-document.getElementById("closeModal").onclick = () => {
-  modal.classList.add("hidden");
-
-  log("MODAL_CLOSED");
-};
-
-document.getElementById("saveModal").onclick = () => {
-  const value = document.getElementById("modalInput").value;
-
-  document.getElementById("modalResult").textContent =
-    "Saved: " + value;
-
-  modal.classList.add("hidden");
-
-  log("MODAL_SAVED", { value });
-};
-
-// 4. Form validation
-document.getElementById("testForm").onsubmit = event => {
-  event.preventDefault();
-
-  const data = {
-    name: document.getElementById("fullName").value,
-    email: document.getElementById("email").value,
-    department: document.getElementById("department").value,
-    comments: document.getElementById("comments").value
-  };
-
-  document.getElementById("formResult").textContent =
-    "Successfully submitted: " + JSON.stringify(data);
-
-  log("FORM_SUBMITTED", data);
-};
-
-document.getElementById("testForm").onreset = () => {
-  log("FORM_RESET");
-};
-
-// 5. Table
-let users = [
-  {id:101,name:"John Smith",email:"john@example.com",department:"Engineering",status:"Active"},
-  {id:102,name:"Sarah Wilson",email:"sarah@example.com",department:"QA",status:"Active"},
-  {id:103,name:"David Brown",email:"david@example.com",department:"DevOps",status:"Inactive"},
-  {id:104,name:"Emma Davis",email:"emma@example.com",department:"Product",status:"Active"},
-  {id:105,name:"Michael Lee",email:"michael@example.com",department:"QA",status:"Active"},
-  {id:106,name:"Sophia Taylor",email:"sophia@example.com",department:"Engineering",status:"Inactive"}
+let patients=[
+{id:101,name:"Aarav Shah",age:32,gender:"Male",phone:"9876543210",condition:"Fever"},
+{id:102,name:"Diya Patel",age:27,gender:"Female",phone:"9876543211",condition:"Migraine"},
+{id:103,name:"Rohan Mehta",age:45,gender:"Male",phone:"9876543212",condition:"Diabetes"}
 ];
 
-let sortKey = "";
-let sortAsc = true;
+let appointments=[
+{id:201,patient:101,doctor:"Dr. Rahul Shah - Cardiology",date:"2026-12-25",time:"10:30",reason:"Regular checkup",status:"Confirmed"}
+];
 
-function renderTable() {
-  const query = document.getElementById("tableSearch").value.toLowerCase();
+let bills=[];
+let nextPatient=104,nextAppointment=202,nextBill=301;
+let revenue=0;
 
-  let filtered = users.filter(user =>
-    Object.values(user).some(value =>
-      String(value).toLowerCase().includes(query)
-    )
-  );
+const doctors=[
+["Dr. Rahul Shah","Cardiology","9:00 AM - 2:00 PM"],
+["Dr. Priya Patel","Dermatology","10:00 AM - 4:00 PM"],
+["Dr. Amit Mehta","Orthopedics","9:00 AM - 1:00 PM"],
+["Dr. Neha Joshi","Pediatrics","11:00 AM - 5:00 PM"],
+["Dr. Karan Desai","Neurology","10:00 AM - 3:00 PM"],
+["Dr. Riya Shah","Gynecology","9:00 AM - 2:00 PM"],
+["Dr. Manav Trivedi","ENT","12:00 PM - 6:00 PM"],
+["Dr. Sneha Rao","General Medicine","9:00 AM - 5:00 PM"]
+];
 
-  if (sortKey) {
-    filtered.sort((a, b) => {
-      const x = a[sortKey];
-      const y = b[sortKey];
-
-      return (typeof x === "number"
-        ? x - y
-        : String(x).localeCompare(String(y))) * (sortAsc ? 1 : -1);
-    });
-  }
-
-  const body = document.getElementById("tableBody");
-  body.replaceChildren();
-
-  filtered.forEach(user => {
-    const tr = document.createElement("tr");
-
-    [user.id,user.name,user.email,user.department].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-
-    const status = document.createElement("td");
-    status.textContent = user.status;
-    status.innerHTML = `<span class="badge">${user.status}</span>`;
-    tr.appendChild(status);
-
-    const action = document.createElement("td");
-    const button = document.createElement("button");
-    button.className = "secondary";
-    button.textContent = "View";
-    button.onclick = () => {
-      log("TABLE_RECORD_VIEWED", user);
-      toast("Selected " + user.name);
-    };
-
-    action.appendChild(button);
-    tr.appendChild(action);
-    body.appendChild(tr);
-  });
-
-  document.getElementById("tableResult").textContent =
-    `Showing ${filtered.length} of ${users.length} records.`;
+function showTab(id,btn){
+ document.querySelectorAll(".container>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ refresh();
 }
 
-document.getElementById("tableSearch").addEventListener("input", () => {
-  renderTable();
+function message(id,text,error=false){
+ const el=document.getElementById(id);
+ el.style.display="block";
+ el.style.background=error?"#fee2e2":"#dcfce7";
+ el.style.padding="10px";
+ el.innerText=text;
+}
 
-  log("TABLE_SEARCH", {
-    query: document.getElementById("tableSearch").value
+function savePatient(){
+ const name=document.getElementById("pname").value.trim();
+ const age=Number(document.getElementById("page").value);
+ const gender=document.getElementById("pgender").value;
+ const phone=document.getElementById("pphone").value.trim();
+ const condition=document.getElementById("condition").value.trim();
+ const editId=Number(document.getElementById("editPatientId").value);
+
+ if(!name||!age||!gender||!phone||!condition){
+   message("patientMessage","Please complete all fields.",true);return;
+ }
+ if(age<1||age>120){message("patientMessage","Enter a valid age.",true);return;}
+ if(!/^\d{10}$/.test(phone)){message("patientMessage","Phone number must contain 10 digits.",true);return;}
+
+ if(patients.some(p=>p.phone===phone&&p.id!==editId)){
+   message("patientMessage","This phone number is already registered.",true);return;
+ }
+
+ if(editId){
+   const p=patients.find(p=>p.id===editId);
+   Object.assign(p,{name,age,gender,phone,condition});
+   message("patientMessage","Patient updated successfully.");
+ }else{
+   patients.push({id:nextPatient++,name,age,gender,phone,condition});
+   message("patientMessage","Patient registered successfully.");
+ }
+ resetPatientForm(false);
+ refresh();
+}
+
+function resetPatientForm(clear=true){
+ ["pname","page","pgender","pphone","condition","editPatientId"].forEach(id=>document.getElementById(id).value="");
+ if(clear)document.getElementById("patientMessage").style.display="none";
+}
+
+function editPatient(id){
+ const p=patients.find(p=>p.id===id);
+ if(!p)return;
+ document.getElementById("editPatientId").value=p.id;
+ document.getElementById("pname").value=p.name;
+ document.getElementById("page").value=p.age;
+ document.getElementById("pgender").value=p.gender;
+ document.getElementById("pphone").value=p.phone;
+ document.getElementById("condition").value=p.condition;
+ document.getElementById("patientMessage").scrollIntoView({behavior:"smooth"});
+}
+
+function deletePatient(id){
+ if(!confirm("Delete this patient record?"))return;
+ patients=patients.filter(p=>p.id!==id);
+ refresh();
+}
+
+function renderPatients(){
+ const q=document.getElementById("patientSearch").value.toLowerCase();
+ const rows=document.getElementById("patientRows");
+ rows.innerHTML="";
+ patients.filter(p=>p.name.toLowerCase().includes(q)||p.phone.includes(q)).forEach(p=>{
+  const tr=document.createElement("tr");
+  [p.id,p.name,p.age,p.gender,p.phone,p.condition].forEach(v=>{
+   const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
   });
-});
+  const td=document.createElement("td");
+  td.innerHTML=`<button onclick="editPatient(${p.id})">Edit</button> <button class="danger" onclick="deletePatient(${p.id})">Delete</button>`;
+  tr.appendChild(td);rows.appendChild(tr);
+ });
+}
 
-document.querySelectorAll("[data-sort]").forEach(button => {
-  button.onclick = () => {
-    const key = button.dataset.sort;
+function bookAppointment(){
+ const patient=Number(document.getElementById("apPatient").value);
+ const doctor=document.getElementById("apDoctor").value;
+ const date=document.getElementById("apDate").value;
+ const time=document.getElementById("apTime").value;
+ const reason=document.getElementById("apReason").value.trim();
 
-    sortAsc = sortKey === key ? !sortAsc : true;
-    sortKey = key;
+ if(!patient||!date||!time||!reason){
+  message("appointmentMessage","Please complete all appointment details.",true);return;
+ }
+ if(date<new Date().toISOString().slice(0,10)){
+  message("appointmentMessage","Past appointments cannot be booked.",true);return;
+ }
+ if(appointments.some(a=>a.doctor===doctor&&a.date===date&&a.time===time&&a.status!=="Cancelled")){
+  message("appointmentMessage","Doctor already has an appointment at this time.",true);return;
+ }
 
-    renderTable();
+ appointments.push({id:nextAppointment++,patient,doctor,date,time,reason,status:"Confirmed"});
+ document.getElementById("apReason").value="";
+ message("appointmentMessage","Appointment booked successfully.");
+ refresh();
+}
 
-    log("TABLE_SORTED", { key, ascending: sortAsc });
-  };
-});
+function cancelAppointment(id){
+ const a=appointments.find(a=>a.id===id);
+ if(a)a.status="Cancelled";
+ refresh();
+}
 
-renderTable();
-
-// 6. Async loading
-let asyncCounter = 0;
-
-document.getElementById("asyncButton").onclick = () => {
-  const result = document.getElementById("asyncResult");
-
-  asyncCounter++;
-
-  result.textContent = "Loading...";
-
-  log("ASYNC_LOADING_STARTED", { request: asyncCounter });
-
-  setTimeout(() => {
-    result.textContent =
-      "Data loaded successfully! Request ID: " + asyncCounter;
-
-    log("ASYNC_LOADING_COMPLETED", {
-      request: asyncCounter
-    });
-
-  }, 3000);
-};
-
-// 7. Accordion
-document.querySelectorAll(".accordionBtn").forEach(button => {
-  button.onclick = () => {
-    const content = document.getElementById(button.dataset.target);
-
-    content.classList.toggle("hidden");
-
-    log("ACCORDION_TOGGLED", {
-      id: button.dataset.target,
-      visible: !content.classList.contains("hidden")
-    });
-  };
-});
-
-// 8. Tooltip
-document.querySelectorAll(".tooltip").forEach(button => {
-  button.addEventListener("click", () => {
-    log("TOOLTIP_BUTTON_CLICKED", {
-      button: button.textContent.trim()
-    });
+function renderAppointments(){
+ const rows=document.getElementById("appointmentRows");
+ rows.innerHTML="";
+ appointments.forEach(a=>{
+  const p=patients.find(p=>p.id===a.patient);
+  const tr=document.createElement("tr");
+  [a.id,p?p.name:"Deleted Patient",a.doctor,a.date,a.time,a.reason,a.status].forEach(v=>{
+   const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
   });
-});
+  const td=document.createElement("td");
+  if(a.status!=="Cancelled"){
+   const b=document.createElement("button");b.className="danger";b.textContent="Cancel";
+   b.onclick=()=>cancelAppointment(a.id);td.appendChild(b);
+  }else td.textContent="—";
+  tr.appendChild(td);rows.appendChild(tr);
+ });
+}
 
-// 9. Checkbox and radio
-document.getElementById("checkControls").onclick = () => {
-  const permissions = [
-    ...document.querySelectorAll(".permission:checked")
-  ].map(item => item.value);
+function renderDoctors(){
+ const box=document.getElementById("doctorCards");
+ box.innerHTML="";
+ doctors.forEach(d=>{
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p><span class="badge">Available</span><p><small>${d[2]}</small></p>`;
+  box.appendChild(card);
+ });
+}
 
-  const priority = document.querySelector(
-    'input[name="priority"]:checked'
-  );
+function calculateBill(){
+ const base=Number(document.getElementById("service").value);
+ const discount=Number(document.getElementById("discount").value);
+ const total=base*(1-Math.min(100,Math.max(0,discount))/100);
+ document.getElementById("billTotal").innerText="₹"+total.toFixed(2);
+}
 
-  const data = {
-    permissions,
-    priority: priority ? priority.value : "Not selected"
-  };
+function createBill(){
+ const patient=Number(document.getElementById("billPatient").value);
+ const service=document.getElementById("service");
+ const discount=Number(document.getElementById("discount").value);
+ if(!patient){message("billMessage","Please select a patient.",true);return;}
+ if(discount<0||discount>100){message("billMessage","Discount must be between 0 and 100.",true);return;}
 
-  document.getElementById("controlResult").textContent =
-    JSON.stringify(data);
+ const amount=Number((Number(service.value)*(1-discount/100)).toFixed(2));
+ const p=patients.find(p=>p.id===patient);
+ bills.push({id:nextBill++,name:p.name,service:service.options[service.selectedIndex].text,amount,date:new Date().toISOString().slice(0,10),status:"Paid"});
+ revenue+=amount;
+ message("billMessage","Bill generated successfully.");
+ refresh();
+}
 
-  log("CONTROLS_SELECTED", data);
-};
-
-// 10. Nested visibility
-document.getElementById("toggleParent").onclick = () => {
-  const section = document.getElementById("parentSection");
-
-  section.classList.toggle("hidden");
-
-  log("PARENT_VISIBILITY_CHANGED", {
-    visible: !section.classList.contains("hidden")
+function renderBills(){
+ const rows=document.getElementById("billRows");
+ rows.innerHTML="";
+ bills.forEach(b=>{
+  const tr=document.createElement("tr");
+  [b.id,b.name,b.service,"₹"+b.amount.toFixed(2),b.date,b.status].forEach(v=>{
+   const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
   });
-};
+  rows.appendChild(tr);
+ });
+}
 
-document.getElementById("toggleChild").onclick = event => {
-  event.stopPropagation();
+function refresh(){
+ document.getElementById("patientCount").innerText=patients.length;
+ document.getElementById("appointmentCount").innerText=appointments.length;
+ document.getElementById("revenue").innerText="₹"+revenue.toLocaleString("en-IN");
+ renderPatients();renderAppointments();renderDoctors();renderBills();
 
-  const child = document.getElementById("childSection");
+ const ap=document.getElementById("apPatient");
+ const bp=document.getElementById("billPatient");
+ const selectedA=ap.value,selectedB=bp.value;
+ ap.innerHTML='<option value="">Select patient</option>';
+ bp.innerHTML='<option value="">Select patient</option>';
+ patients.forEach(p=>{
+  ap.add(new Option(p.name,p.id));
+  bp.add(new Option(p.name,p.id));
+ });
+ if(patients.some(p=>String(p.id)===selectedA))ap.value=selectedA;
+ if(patients.some(p=>String(p.id)===selectedB))bp.value=selectedB;
+}
 
-  child.classList.toggle("hidden");
-
-  log("CHILD_VISIBILITY_CHANGED", {
-    visible: !child.classList.contains("hidden")
-  });
-};
-
-// 11. Logs
-document.getElementById("clearLogs").onclick = () => {
-  logs.length = 0;
-  document.getElementById("logs").textContent = "Logs cleared.";
-
-  log("LOGS_CLEARED");
-};
-
-document.getElementById("exportLogs").onclick = () => {
-  const blob = new Blob(
-    [JSON.stringify(logs, null, 2)],
-    {type: "application/json"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-
-  anchor.href = url;
-  anchor.download = "contextqa-automation-logs.json";
-  anchor.click();
-
-  URL.revokeObjectURL(url);
-
-  log("LOGS_EXPORTED", { count: logs.length });
-};
-
-// Keyboard interaction
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-    modal.classList.add("hidden");
-    log("MODAL_CLOSED_BY_ESCAPE");
-  }
-});
-
-log("PLAYGROUND_INITIALIZED", {
-  version: "3.0",
-  modules: 11
-});
-
-})();
+function updateClock(){
+ document.getElementById("clock").innerText=new Date().toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+refresh();
 </script>
-
 </body>
 </html>
